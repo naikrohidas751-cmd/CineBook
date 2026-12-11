@@ -67,7 +67,7 @@ public class BookingService {
                     List.of("English", "Hindi", "Tamil", "Telugu"), "2D · IMAX", "Releasing 17 Dec", "1.4M+ interested"),
             new Movie("dune-part-three", "Dune: Part Three", "Action / Adventure / Drama / Sci-Fi", 150, "UA 16+",
                     "Paul Atreides faces the consequences of his reign as old allies return and new threats emerge.",
-                    "https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/dune-part-three-et00491771-1796455812.jpg",
+                    "",
                     List.of("English", "Hindi"), "2D · IMAX", "Releasing 18 Dec", "150K+ interested"),
             new Movie("hexed", "Hexed", "Adventure / Animation / Comedy / Fantasy", 103, "UA 13+",
                     "An awkward teenager discovers their quirks may be magical and gets swept into a secret world.",
