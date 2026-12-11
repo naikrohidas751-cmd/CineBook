@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+/target/
+/database/
+**/node_modules/
+*.log
+*.class
+*.jar

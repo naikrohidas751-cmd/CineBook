@@ -1,0 +1,87 @@
+services:
+  mysql:
+    image: mysql:8.4.13
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: cinebook
+      MYSQL_USER: ${DB_USER:-cinebook}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cinebook_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - cinebook_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4.1.8-management
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-cinebook}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - cinebook_rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: cinebook
+      DB_USER: ${DB_USER:-cinebook}
+      DB_PASSWORD: ${DB_PASSWORD:-cinebook_dev_password}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-cinebook}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+      CINEBOOK_ADMIN_KEY: ${CINEBOOK_ADMIN_KEY:-change_me_admin_local}
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  booking-worker:
+    build:
+      context: ./node-worker
+    restart: unless-stopped
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-cinebook}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+      RABBITMQ_VHOST: /
+      BOOKING_QUEUE: cinebook.booking.created
+      HEALTH_PORT: 3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cinebook_mysql:
+  cinebook_rabbitmq:
