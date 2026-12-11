@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f3efe7">
   <meta name="description" content="Browse movies, find a cinema, choose your seats and plan a big-screen night with CineBook.">
   <title>CineBook - Movie tickets, showtimes &amp; cinemas</title>
   <style>
@@ -160,6 +160,100 @@
     @media(max-width:950px){.wrap{width:calc(100% - 40px)}.movie-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hero{height:330px}.hero-copy{left:42px;bottom:35px}.section{margin:34px auto 44px}}
     @media(max-width:640px){.wrap{width:calc(100% - 28px)}.topbar{position:relative}.top-inner{min-height:65px}.logo{font-size:20px}.logo-mark{width:27px;height:27px}.search{height:39px}.sub-inner{height:42px}.demo-strip{padding:8px 12px}.hero{height:270px;margin:15px auto 24px;border-radius:15px}.hero-copy{left:20px;right:16px;bottom:25px}.hero h1{font-size:clamp(27px,8vw,36px);letter-spacing:-.8px}.hero p{font-size:11px}.eyebrow{font-size:8px;padding:6px 9px}.hero-dots{right:17px;bottom:18px}.live-strip{margin:0 auto 25px;padding:14px;border-radius:14px}.live-card{flex-basis:138px;height:180px}.section{margin:30px auto 38px}.section-head h2{font-size:19px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 11px}.movie-card{padding:7px 7px 11px;border-radius:12px}.movie-name{font-size:12px}.movie-meta,.movie-interest,.movie-status{font-size:9px}.event-rail{gap:10px}.event-card{min-height:170px;padding:12px;border-radius:12px}.event-card h3{font-size:12px}.event-card p{font-size:9px}.promo{min-height:165px;margin:35px auto 45px;padding:20px;border-radius:14px}.promo h2{font-size:21px}.promo p{font-size:10px}.promo button{font-size:10px;padding:9px}.bottom-nav{backdrop-filter:blur(20px)}}
     @media(max-width:360px){.wrap{width:calc(100% - 22px)}.movie-row{gap:11px 8px}.movie-card{padding:6px 6px 9px}.live-strip{padding:11px}.live-card{flex-basis:128px}}
+    :root{--red:#a72d3d;--red-dark:#812230;--ink:#25211e;--muted:#756e66;--line:#d8d0c5;--bg:#f3efe7;--white:#faf7f0;--shadow:0 12px 32px #211a121a;color-scheme:light}
+    body{background:#f3efe7;color:#25211e;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .topbar{position:relative;background:#f8f5ee;border-bottom:1px solid #ded7cc}
+    .top-inner{height:74px}
+    .logo{font-family:Georgia,"Times New Roman",serif;font-size:25px;letter-spacing:-1.3px}
+    .logo-mark{border-radius:2px;background:#a72d3d;box-shadow:none}
+    .search{max-width:560px;height:39px;border:0;border-bottom:1px solid #cfc6ba;border-radius:0;background:transparent}
+    .search:focus-within{background:transparent;border-color:#a72d3d;box-shadow:none}
+    .search input{background:transparent;color:#25211e}
+    .search input::placeholder{color:#82796f}
+    .city-button,.signin{color:#39332d}
+    .signin{border-radius:2px;box-shadow:none}
+    .signin:hover,.primary:hover{background:#812230;transform:none;box-shadow:none}
+    .subbar{background:#f3efe7;border-bottom:1px solid #ded7cc}
+    .sub-inner{height:42px}
+    .navlinks,.navextra{gap:25px}
+    .navlinks a,.navextra a,.navextra span{color:#675e55;font-size:11px}
+    .navlinks a:first-child,.navlinks a:hover,.navextra a:hover{color:#a72d3d}
+    .navextra span{text-transform:uppercase;letter-spacing:1.2px;font-size:9px}
+    .demo-strip{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 16px;background:#eae3d8;border:0;color:#62584f;font-size:10px;letter-spacing:.1px}
+    .demo-strip b{color:#a72d3d;font-size:9px;letter-spacing:1.4px}
+    .wrap{width:min(1200px,calc(100% - 56px))}
+    .hero{height:365px;margin:25px auto 34px;border:0;border-radius:3px;background-color:#211d1a;box-shadow:none;animation:none}
+    .hero:before{content:"C";position:absolute;inset:auto 10% auto auto;top:50%;z-index:0;width:300px;height:300px;display:grid;place-items:center;border:1px solid #ffffff24;border-radius:50%;color:#ffffff0b;font:250px/.8 Georgia,serif;transform:translateY(-50%);box-shadow:inset 0 0 0 18px #ffffff08,inset 0 0 0 19px #ffffff10;pointer-events:none;animation:none}
+    .hero:after{background:linear-gradient(90deg,#191715f2 0%,#191715cf 43%,#19171518 100%),linear-gradient(0deg,#19171545,transparent 55%)}
+    .hero-copy{left:54px;bottom:45px;max-width:570px}
+    .eyebrow{color:#d8b580;font-size:9px;letter-spacing:1.8px}
+    .hero h1{max-width:580px;font:400 clamp(38px,4.4vw,60px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-1.5px}
+    .hero p{color:#e1d8cc;font-size:13px}
+    .primary{border-radius:2px;padding:12px 19px;box-shadow:none;transition:background .16s}
+    .hero-arrow{border:1px solid #ffffff36;border-radius:2px;background:#19171566;backdrop-filter:none}
+    .hero-arrow:hover{background:#191715}
+    .hero-dots{right:27px;bottom:22px}
+    .hero-dot{border-radius:0}
+    .hero-dot.active{background:#d8b580}
+    .live-strip{margin:0 auto 39px;padding:19px 0;border:0;border-top:1px solid #d8d0c5;border-bottom:1px solid #d8d0c5;border-radius:0;background:transparent;box-shadow:none}
+    .live-strip-title{color:#302a25;font-size:11px;letter-spacing:1.2px}
+    .live-strip-sub{color:#82796f}
+    .live-dot{background:#a72d3d;box-shadow:none}
+    .live-arrows button{width:31px;height:31px;border:1px solid #cfc6ba;border-radius:2px;background:transparent;color:#423a33}
+    .live-arrows button:hover{transform:none;border-color:#a72d3d;background:#a72d3d;color:#fff}
+    .live-card{border-radius:2px;box-shadow:none;transition:transform .18s}
+    .live-card:hover{transform:translateY(-3px);box-shadow:none}
+    .section{margin:38px auto 51px}
+    .section-head{margin-bottom:17px}
+    .section-head h2{font:400 27px/1.1 Georgia,"Times New Roman",serif;color:#25211e;letter-spacing:-.35px}
+    .section-head .sub{color:#756e66}
+    .seeall{color:#a72d3d}
+    .filters{gap:15px;margin-bottom:14px}
+    .chip{padding:7px 1px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#756e66}
+    .chip:hover{transform:none;border-color:#b9a99a;color:#25211e;background:transparent}
+    .chip.active{border-color:#a72d3d;background:transparent;color:#a72d3d;box-shadow:none}
+    .filter-selects label{color:#756e66}
+    .filter-selects select{border:1px solid #d2c9bd;border-radius:2px;background:#faf7f0;color:#39332d}
+    .movie-row{gap:18px}
+    .movie-card{overflow:visible;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;transition:transform .18s}
+    .movie-card:hover{transform:translateY(-3px);border-color:transparent;box-shadow:none}
+    .poster{border-radius:2px;background:#ddd4c6;box-shadow:none}
+    .poster img{transition:filter .2s}
+    .movie-card:hover .poster img{transform:none;filter:brightness(1.04)}
+    .poster-fallback{font:400 25px/1 Georgia,"Times New Roman",serif}
+    .movie-rating{left:8px;bottom:8px;border:0;border-radius:2px;background:#191715dc;padding:5px 7px;backdrop-filter:none}
+    .movie-name{color:#25211e;font:600 14px/1.3 Georgia,"Times New Roman",serif;margin:9px 0 4px}
+    .movie-meta{color:#756e66}
+    .movie-interest{color:#756e66}
+    .movie-interest strong{color:#a72d3d}
+    .movie-status{color:#47704f}
+    .movie-status.upcoming{color:#93661e}
+    .event-rail{gap:13px}
+    .event-card{min-height:188px;border:1px solid #d8d0c5;border-radius:2px;background:#eee8de;padding:17px;box-shadow:none;transition:border-color .18s}
+    .event-card:hover{transform:none;border-color:#a72d3d;box-shadow:none}
+    .event-card-kicker{border-radius:2px;background:#a72d3d}
+    .event-card h3{font:400 19px/1.12 Georgia,"Times New Roman",serif}
+    .event-card a{color:#a72d3d}
+    .event-empty,.empty{border:1px solid #d8d0c5;border-radius:2px;background:#faf7f0;color:#756e66}
+    .promo{min-height:184px;margin:48px auto 62px;border:0;border-left:4px solid #d8b580;border-radius:2px;background:#292320;box-shadow:none;padding:30px 35px}
+    .promo:after{content:"";right:0;width:28%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 27px,#ffffff08 28px 29px);transform:none}
+    .promo small{color:#d8b580;letter-spacing:1.8px}
+    .promo h2{font:400 29px/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.3px}
+    .promo p{color:#d4c9bd}
+    .promo button{border:1px solid #c9bbaa;border-radius:2px;transition:background .16s}
+    .promo button:hover{transform:none;background:#ffffff12}
+    footer{border-top:0;background:#211d1a;color:#cfc4b7}
+    .foot-main strong{font:400 20px Georgia,"Times New Roman",serif}
+    .copyright{border-color:#ffffff20;color:#a89d91}
+    .bottom-nav{background:#f8f5eeeF;border-color:#ded7cc;box-shadow:0 -4px 18px #211a121a;backdrop-filter:blur(8px)}
+    .bottom-nav a,.bottom-nav button{color:#756e66}
+    .bottom-nav .active{color:#a72d3d;background:#a72d3d12}
+    .chat-launch{box-shadow:0 4px 14px #211a122e}
+    .overlay{background:#211d1aa8;backdrop-filter:blur(2px)}
+    .modal:not(.seat-modal){--ink:#25211e;--muted:#756e66;--line:#ded7cc;color:#25211e}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    @media(max-width:950px){.wrap{width:calc(100% - 40px)}.hero{height:330px}.hero-copy{left:40px;bottom:34px}.movie-row{gap:15px}}
+    @media(max-width:640px){.wrap{width:calc(100% - 28px)}.topbar{position:relative}.top-inner{min-height:64px}.logo{font-size:21px}.logo-mark{width:27px;height:27px}.sub-inner{height:40px}.navlinks{gap:17px}.navlinks a{font-size:10px}.navextra{display:none}.demo-strip{gap:7px;font-size:9px;text-align:left}.hero{height:270px;margin:15px auto 23px}.hero:before{right:-15%;width:210px;height:210px;font-size:180px}.hero-copy{left:20px;right:20px;bottom:25px}.hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.6px}.hero p{font-size:10px}.eyebrow{font-size:8px;letter-spacing:1.2px}.hero-dots{right:17px;bottom:17px}.live-strip{margin:0 auto 29px;padding:14px 0}.live-card{flex-basis:138px;height:180px}.section{margin:30px auto 39px}.section-head h2{font-size:22px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.movie-card{padding:0}.movie-name{font-size:13px}.movie-meta,.movie-interest,.movie-status{font-size:9px}.event-rail{gap:9px}.event-card{min-height:165px;padding:12px}.event-card h3{font-size:16px}.event-card p{font-size:10px}.promo{min-height:155px;margin:34px auto 42px;padding:20px 17px}.promo h2{font-size:22px}.promo p{font-size:10px}.promo button{font-size:10px;padding:9px}.bottom-nav{backdrop-filter:blur(8px)}}
   </style>
 </head>
 <body>
@@ -168,14 +262,14 @@
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search for movies, cinemas, events" autocomplete="off" aria-label="Search movies"></label>
     <div class="top-actions"><button class="city-button" id="city-button"><span id="city-label">Bengaluru</span><span class="chevron">v</span></button><button class="signin" id="my-bookings">My bookings</button></div>
   </div></header>
-  <nav class="subbar"><div class="wrap sub-inner"><div class="navlinks"><a href="#movies">Movies</a><a href="#movies">Stream</a><a href="#events">Events</a><a href="#events">Plays</a><a href="#events">Sports</a><a href="#events">Activities</a></div><div class="navextra"><a href="#about">List your show</a><a href="#about">Offers</a><a href="#about">Gift cards</a></div></div></nav>
-  <div class="demo-strip"><b>Preview mode</b>  |  Showtimes and seats are sample inventory. Live India movie posters and ratings refresh daily when a TMDB read token is configured.</div>
+  <nav class="subbar"><div class="wrap sub-inner"><div class="navlinks"><a href="#movies">Movies</a><a href="#live-shows">Live shows</a><a href="#about">About CineBook</a></div><div class="navextra"><span>A local cinema guide</span></div></div></nav>
+  <div class="demo-strip"><b>DEMO</b><span>Showtimes, seats and checkout use sample data. No tickets are issued and no payment is taken.</span></div>
   <main class="wrap" id="top">
-    <section class="hero" id="hero" aria-label="Featured movies and live shows"><div class="hero-copy"><div class="eyebrow" id="hero-eyebrow">The big screen is calling</div><h1 id="hero-title">Avengers: Doomsday</h1><p id="hero-description">Movies, upcoming releases, and live shows in your city.</p><button class="primary" id="hero-cta">Explore showtimes</button></div><button class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous feature"><</button><button class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next feature">></button><div class="hero-dots" id="hero-dots" aria-label="Choose a featured item"></div></section>
+    <section class="hero" id="hero" aria-label="Featured movies and live shows"><div class="hero-copy"><div class="eyebrow" id="hero-eyebrow">FILMS, SHOWTIMES &amp; LIVE EVENTS</div><h1 id="hero-title">Find a film. Make a night of it.</h1><p id="hero-description">Browse films and live shows around Bengaluru.</p><button class="primary" id="hero-cta">Browse movies</button></div><button class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous feature"><</button><button class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next feature">></button><div class="hero-dots" id="hero-dots" aria-label="Choose a featured item"></div></section>
     <section class="live-strip" aria-label="Now showing movies"><div class="live-strip-head"><div class="live-strip-title"><i class="live-dot"></i> NOW SHOWING <span class="live-strip-sub">Swipe to explore</span></div><div class="live-arrows"><button id="live-prev" aria-label="Scroll movies left"><</button><button id="live-next" aria-label="Scroll movies right">></button></div></div><div class="live-rail" id="live-rail" tabindex="0" aria-label="Horizontally scrollable movies"></div></section>
-    <section class="section" id="movies"><div class="section-head"><div><h2>Movies in cinemas &amp; coming soon</h2><div class="sub" id="movie-subtitle">Browse movies in your city</div></div><a class="seeall" id="bms-movie-link" href="https://in.bookmyshow.com/explore/movies-bengaluru" target="_blank" rel="noopener">Live BMS list -></a></div><div class="filters" id="filters"><button class="chip active" data-filter="all">All movies</button><button class="chip" data-filter="upcoming">Upcoming</button><button class="chip" data-filter="English">English</button><button class="chip" data-filter="Kannada">Kannada</button><button class="chip" data-filter="Hindi">Hindi</button><button class="chip" data-filter="Tamil">Tamil</button><button class="chip" data-filter="Telugu">Telugu</button></div><div class="filter-selects"><label>Genre <select id="genre-filter"><option value="">All genres</option></select></label><label>Format <select id="format-filter"><option value="">All formats</option></select></label></div><div class="movie-row" id="movie-row"><div class="empty">Loading movies for Bengaluru...</div></div><div class="tmdb-credit" id="tmdb-credit" hidden><span class="tmdb-wordmark">TMDB</span> This product uses the TMDB API and images but is not endorsed or certified by TMDB. <span id="tmdb-updated"></span></div></section>
-    <section class="section events-section" id="live-shows"><div class="section-head"><div><h2>Live shows &amp; experiences</h2><div class="sub" id="event-subtitle">Upcoming concerts, comedy and more in your city</div></div><a class="seeall" id="event-live-link" href="https://in.bookmyshow.com/explore/events-bengaluru" target="_blank" rel="noopener">See live listings -></a></div><div class="event-rail" id="event-rail"></div></section>
-    <section class="promo" id="events"><div><small>More than just movies</small><h2>Your next great night out</h2><p>Live shows, comedy, music and more - discover it all in your city.</p></div><button id="events-button">Explore events&nbsp; -></button></section>
+    <section class="section" id="movies"><div class="section-head"><div><h2>Movies in cinemas &amp; coming soon</h2><div class="sub" id="movie-subtitle">Now showing and coming soon in Bengaluru</div></div><a class="seeall" id="bms-movie-link" href="https://in.bookmyshow.com/explore/movies-bengaluru" target="_blank" rel="noopener">More movies on BookMyShow</a></div><div class="filters" id="filters"><button class="chip active" data-filter="all">All movies</button><button class="chip" data-filter="upcoming">Upcoming</button><button class="chip" data-filter="English">English</button><button class="chip" data-filter="Kannada">Kannada</button><button class="chip" data-filter="Hindi">Hindi</button><button class="chip" data-filter="Tamil">Tamil</button><button class="chip" data-filter="Telugu">Telugu</button></div><div class="filter-selects"><label>Genre <select id="genre-filter"><option value="">All genres</option></select></label><label>Format <select id="format-filter"><option value="">All formats</option></select></label></div><div class="movie-row" id="movie-row"><div class="empty">Loading movies for Bengaluru...</div></div><div class="tmdb-credit" id="tmdb-credit" hidden><span class="tmdb-wordmark">TMDB</span> This product uses the TMDB API and images but is not endorsed or certified by TMDB. <span id="tmdb-updated"></span></div></section>
+    <section class="section events-section" id="live-shows"><div class="section-head"><div><h2>Live shows &amp; experiences</h2><div class="sub" id="event-subtitle">Upcoming concerts, comedy and more in your city</div></div><a class="seeall" id="event-live-link" href="https://in.bookmyshow.com/explore/events-bengaluru" target="_blank" rel="noopener">More events on BookMyShow</a></div><div class="event-rail" id="event-rail"></div></section>
+    <section class="promo" id="events"><div><small>Out of the cinema</small><h2>Make room for a live show.</h2><p>Browse concerts, comedy and other events happening around Bengaluru.</p></div><button id="events-button">Browse live shows&nbsp; -></button></section>
     <section class="section" id="all-movies"><div class="section-head"><div><h2>Movies now showing</h2><div class="sub">Pick your film, choose a cinema, and find your seats</div></div><span class="seeall" id="movie-count"></span></div><div class="movie-row" id="all-movie-row"></div></section>
   </main>
   <footer id="about"><div class="wrap"><div class="foot-main"><div><strong>CineBook</strong><p>Find a film, choose your cinema, pick your seats. CineBook demo inventory supports the booking journey. Real cinema availability, ticket issuance and payment processing require connected cinema and payment partners.</p></div><div class="foot-links"><a href="#movies">Movies</a><a href="#about">About</a><a href="#about">Help</a><a href="#about">Terms</a></div></div><div class="copyright">(c) 2026 CineBook  |  A cinema discovery prototype</div></div></footer>
@@ -211,11 +305,11 @@
   function renderLiveEvents(){const bengaluru=state.city.toLowerCase().includes('bengaluru')||state.city.toLowerCase().includes('bangalore');const eventRail=$('#event-rail'),link=$('#event-live-link');link.href=`https://in.bookmyshow.com/explore/events-${citySlugForLink(state.city)}`;$('#event-subtitle').textContent=`Upcoming concerts, comedy and more in ${state.city}`;if(!bengaluru){eventRail.innerHTML=`<div class="event-empty">Open the live event listings for ${esc(state.city)} to see current concerts, comedy, workshops and more. <a href="${link.href}" target="_blank" rel="noopener">Browse events -></a></div>`;return}eventRail.innerHTML=liveEvents.map(event=>`<article class="event-card"><span class="event-card-kicker">${esc(event.kind)}</span><h3>${esc(event.title)}</h3><p>${esc(event.date)}<br>${esc(event.venue)}<br>${esc(event.price)}</p><a href="${esc(event.url)}" target="_blank" rel="noopener">Tickets &amp; details -></a></article>`).join('')}
   function heroItems(){const upcoming=state.movies.filter(isUpcomingMovie),movies=state.movies.filter(m=>!isUpcomingMovie(m));const items=upcoming.slice(0,2).map(movie=>({type:'movie',movie}));items.push(...movies.slice(0,2).map(movie=>({type:'movie',movie})));if(state.city.toLowerCase().includes('bengaluru')||state.city.toLowerCase().includes('bangalore'))items.push(...liveEvents.slice(0,2).map(event=>({type:'event',event})));return items}
   let heroTimer;function setHeroSlide(index){const items=heroItems();if(!items.length)return;state.heroIndex=(index+items.length)%items.length;const item=items[state.heroIndex],hero=$('#hero'),title=$('#hero-title'),eyebrow=$('#hero-eyebrow'),description=$('#hero-description'),cta=$('#hero-cta');if(item.type==='movie'){const movie=item.movie,upcoming=isUpcomingMovie(movie),artwork=movie.backdrop;eyebrow.textContent=upcoming?'COMING SOON  |  MOVIES':'NOW SHOWING  |  MOVIES';title.textContent=movie.title;description.textContent=`${movie.genre}  |  ${movie.languages.join(', ')}  |  ${state.city}`;cta.textContent=upcoming?'Explore preview showtimes':'Explore showtimes';hero.style.backgroundImage=artwork?`linear-gradient(90deg,#111b2bea 0%,#111b2bc2 42%,#111b2b10 100%),url("${artwork}")`:'radial-gradient(ellipse at 78% 24%,#e94b6255,transparent 30%),linear-gradient(120deg,#101a2b,#283b5b 52%,#9b5d3f)';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';hero.style.backgroundRepeat='no-repeat'}else{eyebrow.textContent='LIVE SHOWS  |  BENGALURU';title.textContent=item.event.title;description.textContent=`${item.event.date}  |  ${item.event.venue}  |  ${item.event.price}`;cta.textContent='See live show details';hero.style.backgroundImage='radial-gradient(ellipse at 80% 20%,#ffbd6866,transparent 28%),linear-gradient(115deg,#182133 0%,#39273e 48%,#a75045 100%)';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';hero.style.backgroundRepeat='no-repeat'}$('#hero-dots').innerHTML=items.map((_,i)=>`<button class="hero-dot ${i===state.heroIndex?'active':''}" data-slide="${i}" aria-label="Show feature ${i+1}" aria-current="${i===state.heroIndex?'true':'false'}"></button>`).join('');$('#hero-dots').querySelectorAll('[data-slide]').forEach(dot=>dot.addEventListener('click',()=>{setHeroSlide(Number(dot.dataset.slide));startHeroTimer()}));cta.onclick=()=>{const selected=heroItems()[state.heroIndex];if(selected.type==='movie')openMovie(selected.movie.id);else window.open(selected.event.url,'_blank','noopener,noreferrer')}}
-  function startHeroTimer(){clearInterval(heroTimer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)heroTimer=setInterval(()=>setHeroSlide(state.heroIndex+1),6500)}
+  function startHeroTimer(){clearInterval(heroTimer)}
   function renderLiveRail(movies){$('#live-rail').innerHTML=movies.map(movie=>`<button class="live-card" data-movie="${esc(movie.id)}" aria-label="See ${esc(movie.title)} showtimes"><span class="live-tag">${isUpcomingMovie(movie)?'COMING SOON':'NOW SHOWING'}</span>${poster(movie)}<span class="live-card-title">${esc(movie.title)}</span></button>`).join('');document.querySelectorAll('.live-card').forEach(el=>el.addEventListener('click',()=>openMovie(el.dataset.movie)))}
   function renderFilterOptions(){for(const [id,values] of [["genre-filter",[...new Set(state.movies.flatMap(m=>m.genre.split(/[\/,]/).map(g=>g.trim()).filter(Boolean)))].sort()],["format-filter",[...new Set(state.movies.flatMap(m=>m.format.split(/[,]/).map(f=>f.trim()).filter(Boolean)))].sort()]]){const select=$("#"+id);if(!select||select.dataset.ready)return;for(const value of values){const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option)}select.dataset.ready="true"}}
   function renderMovies(){renderFilterOptions();const list=visibleMovies();const html=list.length?list.map(card).join(''):`<div class="empty">No movies match that search. Try a different title or language.</div>`;$('#movie-row').innerHTML=html;$('#all-movie-row').innerHTML=html;renderLiveRail(list);renderLiveEvents();$('#movie-count').textContent=`${list.length} films`;document.querySelectorAll('.movie-card').forEach(el=>{el.addEventListener('click',()=>openMovie(el.dataset.movie));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMovie(el.dataset.movie)}})})}
-  async function loadMovies(){try{state.movies=await api(`/api/movies?city=${encodeURIComponent(state.city)}`);$('#movie-subtitle').textContent=`Movies and city-aware listings for ${state.city}`;$('#bms-movie-link').href=`https://in.bookmyshow.com/explore/movies-${citySlugForLink(state.city)}`;renderMovies();setHeroSlide(0);startHeroTimer();refreshCatalogStatus()}catch(err){$('#movie-row').innerHTML=`<div class="empty">${esc(err.message)}</div>`}}
+  async function loadMovies(){try{state.movies=await api(`/api/movies?city=${encodeURIComponent(state.city)}`);$('#movie-subtitle').textContent=`Now showing and coming soon in ${state.city}`;$('#bms-movie-link').href=`https://in.bookmyshow.com/explore/movies-${citySlugForLink(state.city)}`;renderMovies();setHeroSlide(0);startHeroTimer();refreshCatalogStatus()}catch(err){$('#movie-row').innerHTML=`<div class="empty">${esc(err.message)}</div>`}}
   let catalogSyncSeen=false,catalogSyncTime='';async function refreshCatalogStatus(){try{const status=await api('/api/catalog/status'),credit=$('#tmdb-credit'),updated=$('#tmdb-updated');credit.hidden=false;if(status.lastUpdated){if(catalogSyncSeen&&catalogSyncTime!==status.lastUpdated||!catalogSyncSeen&&status.movieCount>0&&!state.movies.some(m=>m.id.startsWith('tmdb-'))){state.movies=await api(`/api/movies?city=${encodeURIComponent(state.city)}`);renderMovies();setHeroSlide(0);startHeroTimer()}catalogSyncSeen=true;catalogSyncTime=status.lastUpdated;const time=new Date(status.lastUpdated);updated.textContent=`  |  Ratings/artwork synced ${time.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})} IST.`}else if(status.configured){updated.textContent=status.lastError?'  |  Refresh failed; showing saved catalogue.':'  |  First network sync starts now.'}else{updated.textContent='  |  Daily network updates need TMDB_API_KEY configured on the server.'}}catch(_){}}
   function openOverlay(id){$(id).hidden=false;document.body.style.overflow='hidden';const chat=$('#chat-panel'),launcher=$('#chat-launch'),nav=$('#bottom-nav');if(chat){chat.hidden=true;launcher.hidden=true;launcher.setAttribute('aria-expanded','false')}if(nav)nav.hidden=true}
   function closeOverlay(id){$(id).hidden=true;if(!document.querySelector('.overlay:not([hidden])')){document.body.style.overflow='';const launcher=$('#chat-launch'),nav=$('#bottom-nav');if(launcher)launcher.hidden=false;if(nav)nav.hidden=false}}
