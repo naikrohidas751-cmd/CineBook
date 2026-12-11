@@ -4,6 +4,27 @@
 
 CineBook is a responsive cinema booking demo built with Java 21 and Spring Boot, with an HTML/CSS/JavaScript browser frontend, MySQL, and a separate Java Spring Boot RabbitMQ booking-event worker. The site supports movie discovery, showtimes, interactive seats, customer accounts, demo checkout, booking history and an administrator dashboard. The repository contains no Python source code.
 
+**Live demo:** [cinebook-pggp.onrender.com](https://cinebook-pggp.onrender.com) · **Source:** [GitHub](https://github.com/naikrohidas751-cmd/CineBook)
+
+## Project screenshots
+
+| Movie details and offers | Cinema showtimes |
+| --- | --- |
+| ![Movie details and preview offers](./screenshots/movie-details-showtimes.png) | ![Cinema showtimes by venue and format](./screenshots/cinema-showtimes.png) |
+
+| Interactive seat selection | Admin booking dashboard |
+| --- | --- |
+| ![Seat map with selected seats and live total](./screenshots/seat-selection.png) | ![Admin booking and payment dashboard](./screenshots/admin-dashboard.png) |
+
+All listings, showtimes, seats and payment states shown are demo data; the application does not issue real cinema tickets or process payments.
+
+## Resume-ready highlights
+
+- Built a Java 21 / Spring Boot REST application with JDBC persistence for MySQL and an H2 local/demo profile.
+- Implemented account authentication, role-protected admin APIs, booking workflows, expiring seat holds and database-backed duplicate-seat protection.
+- Added asynchronous booking-event handling with RabbitMQ and a separate Java Spring Boot worker; packaged the stack with Docker Compose.
+- Created a responsive HTML/CSS/JavaScript frontend for movie discovery, showtime selection, seat booking and administration.
+
 ## What works
 
 - Customer registration and sign-in with PBKDF2 password hashing and expiring bearer sessions.
