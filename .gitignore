@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 /target/
+**/target/
 /database/
 **/node_modules/
 *.log
