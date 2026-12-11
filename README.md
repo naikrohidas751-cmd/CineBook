@@ -42,6 +42,12 @@ mvn "-Dspring-boot.run.profiles=local" spring-boot:run
 
 Open `http://localhost:8080`. Register the account you want to use for administration, set `CINEBOOK_ADMIN_EMAIL` in the IDE or Maven run environment to that account's email, then restart Spring Boot. The local account data and bookings are stored in H2 under `database/`; that directory is excluded from Git.
 
+## Deploy a free demo on Render
+
+The root `render.yaml` configures a free Render web service using the Java 21 Docker image and the local H2 profile. To deploy, sign in to Render, choose **New → Blueprint**, connect the public `CineBook` GitHub repository, and apply the blueprint. Render will build the app and provide an `onrender.com` URL.
+
+This is a demo deployment, not production hosting. Render's free web service sleeps when idle and has an ephemeral filesystem, so accounts and bookings stored in H2 can be lost when the service sleeps, restarts, or redeploys. The app does not process real payments or issue real tickets. Do not enter real personal or payment information.
+
 ## Booking and payment limits
 
 Showtimes and seat inventory are preview data unless an administrator enters licensed theatre inventory. A successful preview booking reserves seats in the CineBook database, but it is not a cinema ticket. UPI, card and counter choices create demo payment states only; there is no payment gateway, card collection, charge, refund or cinema confirmation. Connect a licensed cinema inventory provider and a payment provider's test environment before advertising real ticket sales. Never store card numbers or payment credentials in CineBook.
