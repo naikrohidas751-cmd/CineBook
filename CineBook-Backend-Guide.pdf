@@ -1,0 +1,246 @@
+%PDF-1.4
+%CineBook
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R ] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5627 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Backend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (Java services, APIs, data model, booking integrity, worker and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 742.0 Tm (Architecture at a glance) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 733.0 Tm (CineBook is a Java 21 / Spring Boot 3.4 application with JDBC persistence. The primary API also) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 719.0 Tm (serves the static browser frontend. MySQL is used by the Docker Compose stack; the local and) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 705.0 Tm (Render demo profile uses H2. RabbitMQ carries booking-created events. A separate Java Spring Boot) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 691.0 Tm (worker consumes those events when the Docker stack is running.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 672.0 Tm (The browser frontend uses HTML/CSS/JavaScript, as expected for a web interface. There are no) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 658.0 Tm (Python source files in the repository.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 634.0 Tm (Backend modules and files) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 625.0 Tm (main/java/com/example/demo/) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 611.0 Tm (DemoApplication.java - Spring Boot entry point and scheduling.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 597.0 Tm (CinemaController.java - public catalogue, theatre, show, seat, offer and booking endpoints.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 583.0 Tm (AuthController.java / AuthService.java - registration, login, sessions and roles.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 569.0 Tm (BookingService.java - catalogue lookups, pricing, seat holds, booking and cancellation rules.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 555.0 Tm (AdminCatalogController.java / AdminDashboardController.java - role-protected management and) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 541.0 Tm (reports.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 527.0 Tm (MovieFeedService.java - optional TMDB feed refresh.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 513.0 Tm (BookingEventPublisher.java / BookingMessagingConfiguration.java - publish and declare) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 499.0 Tm (booking-created queue.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 485.0 Tm (DTO and record files - request and response shapes.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 466.0 Tm (main/resources/schema.sql - MySQL schema.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 452.0 Tm (main/resources/schema-local.sql - H2-compatible local schema.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 438.0 Tm (main/resources/application.properties - default MySQL/Rabbit configuration.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 424.0 Tm (main/resources/application-local.properties - local H2 profile.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 410.0 Tm (booking-worker/ - separate Java Spring Boot RabbitMQ consumer and tests.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 386.0 Tm (Technology and build) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 377.0 Tm (Runtime: Java 21. Framework: Spring Boot 3.4.4. HTTP: Spring Web. Database access: Spring JDBC.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 363.0 Tm (Databases: MySQL 8 for Compose and H2 for local/demo. Messaging: Spring AMQP with RabbitMQ. Build:) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 349.0 Tm (Maven.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 330.0 Tm (Main application dependencies are defined in pom.xml. The isolated event worker has its own Maven) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 316.0 Tm (build at booking-worker/pom.xml, also targets Java 21 and uses Spring AMQP, Actuator and Spring) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 302.0 Tm (Web.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 278.0 Tm (Run and test) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 269.0 Tm (Local API and frontend \(requires Java 21 and Maven\):) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 250.0 Tm (mvn "-Dspring-boot.run.profiles=local" spring-boot:run) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 231.0 Tm (Run API tests from the project root:) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 212.0 Tm (mvn test) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 193.0 Tm (Build/test the Java event worker:) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 174.0 Tm (cd booking-worker) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 160.0 Tm (mvn clean package) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 141.0 Tm (Run the full Docker development stack \(Docker Desktop with Compose required\):) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 122.0 Tm (Copy-Item .env.example .env) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 108.0 Tm (# Replace the example local passwords in .env before startup) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 94.0 Tm (docker compose up --build) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 1) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 5919 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Backend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (Java services, APIs, data model, booking integrity, worker and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 742.0 Tm (The API is at http://localhost:8080. Admin page: http://localhost:8080/admin.html. RabbitMQ) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 728.0 Tm (management UI: http://localhost:15672. Worker Actuator health endpoint:) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 714.0 Tm (http://localhost:3001/actuator/health.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 690.0 Tm (HTTP API map) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 681.0 Tm (Authentication) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 667.0 Tm (POST /api/auth/register - create a customer account.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 653.0 Tm (POST /api/auth/login - create a bearer session.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 639.0 Tm (GET /api/auth/me - resolve the current session.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 625.0 Tm (POST /api/auth/logout - revoke the current session.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 606.0 Tm (Catalogue and discovery) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 592.0 Tm (GET /api/cities) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 578.0 Tm (GET /api/movies?city=Bengaluru) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 564.0 Tm (GET /api/movies/{movieId}) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 550.0 Tm (GET /api/catalog/status) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 536.0 Tm (GET /api/theatres?city=Bengaluru) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 522.0 Tm (GET /api/theatres/{theatreId}) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 508.0 Tm (GET /api/theatres/{theatreId}/screens) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 494.0 Tm (GET /api/shows?movieId=...&city=...&date=YYYY-MM-DD) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 480.0 Tm (GET /api/shows/{showtimeId}/seats) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 466.0 Tm (GET /api/offers/{code}?subtotal=...) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 442.0 Tm (HTTP API map \(continued\)) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 433.0 Tm (Customer bookings) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 419.0 Tm (POST /api/bookings/hold - reserve seats temporarily.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 405.0 Tm (DELETE /api/bookings/hold/{token} - release the caller's hold.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 391.0 Tm (POST /api/bookings or POST /api/bookings/confirm - confirm a demo booking.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 377.0 Tm (GET /api/bookings/my - current account's booking history.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 363.0 Tm (POST /api/bookings/{code}/cancel - cancel an eligible preview booking.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 349.0 Tm (GET /api/bookings/{code} - reduced public confirmation summary.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 330.0 Tm (Admin APIs \(require ADMIN\)) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 316.0 Tm (GET /api/admin/bookings and GET /api/admin/payments.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 302.0 Tm (GET/POST /api/admin/movies; PUT/DELETE /api/admin/movies/{id}.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 288.0 Tm (Corresponding GET/POST/PUT/DELETE routes exist for /api/admin/theatres, /screens and /shows.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 264.0 Tm (Booking integrity and pricing) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 255.0 Tm (The backend is authoritative for seat availability and price. Seat holds are authenticated,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 241.0 Tm (limited to 10 seats and expire after 8 minutes. Expired holds are cleaned up and checked before) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 227.0 Tm (confirmation. Seat selection and confirmation run through transactional service methods.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 208.0 Tm (The database reserved_seats primary key is \(showtime_id, seat_id\), preventing two confirmed) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 194.0 Tm (bookings from owning the same seat for a show. The service derives seat category and ticket price) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 180.0 Tm (from server-side inventory rules; it does not trust a browser-supplied total. Booking cancellation) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 166.0 Tm (is permitted only under the service's timing/status rules. Demo payments are never refunded.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 142.0 Tm (Authentication and administration) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 133.0 Tm (Passwords are hashed with PBKDF2-HMAC-SHA256 using a random salt and 210,000 iterations. A) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 119.0 Tm (successful login creates a random bearer token; only a SHA-256 digest is stored in auth_sessions.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 105.0 Tm (Sessions expire after 12 hours. The frontend sends the token in the Authorization: Bearer header.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 86.0 Tm (Customers can view only their linked bookings through /api/bookings/my. Admin reporting and) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 2) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 6561 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Backend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (Java services, APIs, data model, booking integrity, worker and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 742.0 Tm (catalogue endpoints call a server-side role check. CINEBOOK_ADMIN_EMAIL bootstraps the matching) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 728.0 Tm (registered account as ADMIN; other registrations are CUSTOMER. Never rely on UI visibility to) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 714.0 Tm (secure an endpoint.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 690.0 Tm (Database model) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 681.0 Tm (The schema includes bookings and reserved_seats; account_users, auth_sessions and user_bookings;) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 667.0 Tm (seat_holds; payment_records and booking_statuses; catalogue tables catalog_movies,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 653.0 Tm (cinema_theatres, cinema_screens and cinema_shows. Foreign keys preserve relationships and unique) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 639.0 Tm (keys protect accounts and reserved seats.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 620.0 Tm (Local H2 files live under database/ and are excluded from Git. MySQL and RabbitMQ use named Docker) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 606.0 Tm (volumes. Render's free H2 filesystem is ephemeral and should not be used for lasting customer) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 592.0 Tm (data.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 568.0 Tm (Java RabbitMQ event worker) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 559.0 Tm (booking-worker is a separate Java 21 / Spring Boot application. BookingEventListener consumes the) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 545.0 Tm (durable cinebook.booking.created queue using Spring AMQP. It accepts only booking.created events) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 531.0 Tm (with a confirmation code, logs a limited set of booking summary fields, and acknowledges valid) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 517.0 Tm (messages. Invalid JSON or unexpected payloads are rejected without requeue. The listener prefetch) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 503.0 Tm (is 10.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 484.0 Tm (The queue is declared durable in both the API and worker configuration. The worker exposes) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 470.0 Tm (Actuator health on port 3001. Its Docker image is built from booking-worker/Dockerfile. Compose) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 456.0 Tm (starts it after RabbitMQ is healthy. Render's current public blueprint deploys only the API demo;) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 442.0 Tm (it does not include RabbitMQ or this worker.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 418.0 Tm (Movie feed) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 409.0 Tm (MovieFeedService serves the bundled and admin-managed catalogue, and can refresh current India) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 395.0 Tm (listings from TMDB when TMDB_API_KEY is configured. It queries now-playing, upcoming and trending) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 381.0 Tm (lists, deduplicates titles, filters adult entries and maps poster/backdrop image paths and) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 367.0 Tm (ratings. Refreshes are rate-limited to once per 24 hours and also scheduled for 5:20 AM India) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 353.0 Tm (time. Without a token, the bundled catalogue remains available. TMDB does not endorse CineBook.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 329.0 Tm (Environment and secrets) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 320.0 Tm (Copy .env.example to .env for Docker Compose and replace its example DB and RabbitMQ passwords.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 306.0 Tm (.env is ignored by Git; do not commit real credentials. Main application variables include) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 292.0 Tm (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, RABBITMQ_HOST, RABBITMQ_PORT, RABBITMQ_USER,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 278.0 Tm (RABBITMQ_PASSWORD, TMDB_API_KEY and CINEBOOK_ADMIN_EMAIL. Worker variables include RABBITMQ_HOST,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 264.0 Tm (RABBITMQ_PORT, RABBITMQ_USER, RABBITMQ_PASSWORD, BOOKING_QUEUE and SERVER_PORT. Render sets) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 250.0 Tm (SPRING_PROFILES_ACTIVE=local, an H2 datasource URL and SERVER_PORT=10000 for its Java API) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 236.0 Tm (container.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 212.0 Tm (Deployment and limits) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 203.0 Tm (Source: https://github.com/naikrohidas751-cmd/CineBook) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 189.0 Tm (Live demo: https://cinebook-pggp.onrender.com) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 170.0 Tm (render.yaml creates a free Docker web service for the API/frontend. Render free services can sleep) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 156.0 Tm (after inactivity, delaying a request while waking. The local filesystem is ephemeral; H2 user and) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 142.0 Tm (booking data can be lost on sleep/restart/redeploy. Do not use this deployment for production or) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 128.0 Tm (sensitive data. Docker Compose is the fuller local stack with MySQL and RabbitMQ. Persistent) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 114.0 Tm (production use requires a managed durable database, secrets management, monitoring, real licensed) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 100.0 Tm (inventory, and a payment provider with server-side verification.) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 3) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2231 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Backend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (Java services, APIs, data model, booking integrity, worker and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 742.0 Tm (Verification and known boundaries) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 733.0 Tm (The API test suite includes a Spring application-context test using the local profile. The worker) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 719.0 Tm (test suite covers valid event acceptance, malformed JSON rejection and unexpected-event rejection.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 705.0 Tm (Build both with Maven before release.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 686.0 Tm (This app does not charge cards or UPI, issue cinema tickets, integrate a licensed live inventory) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 672.0 Tm (provider, or provide production-grade payment verification. It stores demo payment state only. Use) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 658.0 Tm (fictional contact details while developing and never store card numbers or payment credentials.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 634.0 Tm (Java-only clarification) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 625.0 Tm (No Python application code or Python source files were found in the repository. The former Node.js) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 611.0 Tm (booking worker has been replaced by the Java Spring Boot worker described in this guide. The) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 597.0 Tm (browser UI remains HTML, CSS and JavaScript because browsers use those technologies for) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 583.0 Tm (interactive web pages; it is not Python.) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 4) Tj ET
+
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000146 00000 n 
+0000000216 00000 n 
+0000000291 00000 n 
+0000000427 00000 n 
+0000006105 00000 n 
+0000006241 00000 n 
+0000012211 00000 n 
+0000012348 00000 n 
+0000018961 00000 n 
+0000019099 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+21382
+%%EOF

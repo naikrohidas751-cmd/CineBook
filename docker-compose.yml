@@ -61,23 +61,22 @@ services:
 
   booking-worker:
     build:
-      context: ./node-worker
+      context: ./booking-worker
     restart: unless-stopped
     environment:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USER: ${RABBITMQ_USER:-cinebook}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
-      RABBITMQ_VHOST: /
       BOOKING_QUEUE: cinebook.booking.created
-      HEALTH_PORT: 3001
+      SERVER_PORT: 3001
     ports:
       - "3001:3001"
     depends_on:
       rabbitmq:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3001/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 10

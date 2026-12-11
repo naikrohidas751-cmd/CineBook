@@ -1,6 +1,6 @@
 # CineBook
 
-CineBook is a responsive cinema booking demo built with Java 21, Spring Boot, MySQL, HTML, CSS, JavaScript, RabbitMQ and a Node.js booking-event worker. The site supports movie discovery, showtimes, interactive seats, customer accounts, demo checkout, booking history and an administrator dashboard.
+CineBook is a responsive cinema booking demo built with Java 21 and Spring Boot, with an HTML/CSS/JavaScript browser frontend, MySQL, and a separate Java Spring Boot RabbitMQ booking-event worker. The site supports movie discovery, showtimes, interactive seats, customer accounts, demo checkout, booking history and an administrator dashboard. The repository contains no Python source code.
 
 ## What works
 
@@ -11,7 +11,7 @@ CineBook is a responsive cinema booking demo built with Java 21, Spring Boot, My
 - Demo offer codes, snacks, checkout totals and a counter-payment choice. Payment state is stored for reporting; this app does not charge money or issue cinema tickets.
 - Account booking history and cancellation before the show starts. Demo bookings are not refundable.
 - Role-protected admin pages and APIs for booking records, payment states and catalogue management.
-- RabbitMQ `booking.created` events consumed by the Node.js worker when the Docker stack is running.
+- RabbitMQ `booking.created` events consumed by the Java worker when the Docker stack is running.
 
 ## Run with Docker Compose
 
@@ -22,7 +22,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-Open `http://localhost:8080`. The administrator page is `http://localhost:8080/admin.html`. RabbitMQ management is at `http://localhost:15672`; the worker health endpoint is `http://localhost:3001/health`.
+Open `http://localhost:8080`. The administrator page is `http://localhost:8080/admin.html`. RabbitMQ management is at `http://localhost:15672`; the worker health endpoint is `http://localhost:3001/actuator/health`.
 
 To enable an administrator account, set `CINEBOOK_ADMIN_EMAIL` in `.env` to the email address the account will use, register that account on CineBook, and restart the API container:
 

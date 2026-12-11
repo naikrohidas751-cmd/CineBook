@@ -1,0 +1,3 @@
+com\cinebook\worker\BookingWorkerApplication.class
+com\cinebook\worker\BookingEventListener.class
+com\cinebook\worker\BookingWorkerApplication$BookingQueueConfiguration.class

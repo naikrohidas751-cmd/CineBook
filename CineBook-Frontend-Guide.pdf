@@ -1,0 +1,178 @@
+%PDF-1.4
+%CineBook
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 5 0 R 7 0 R 9 0 R ] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 6509 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Frontend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (User interface, browser behavior, API integration, setup and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 742.0 Tm (Project overview) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 733.0 Tm (CineBook is a responsive cinema-booking prototype. The frontend is served as static resources by) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 719.0 Tm (the Spring Boot application. It is built with HTML5, CSS3 and browser JavaScript; browser) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 705.0 Tm (JavaScript is expected for an interactive web UI and is not Python. The backend and RabbitMQ) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 691.0 Tm (worker are Java 21 applications. No Python source files are present in this repository.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 672.0 Tm (The UI supports movie discovery, city selection, search and filters, movie details, showtime) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 658.0 Tm (selection, seat selection, demo checkout, customer accounts, booking history and an administrator) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 644.0 Tm (dashboard.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 620.0 Tm (Frontend files) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 611.0 Tm (main/resources/static/index.html) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 597.0 Tm (Customer-facing single-page experience. Contains the page structure, responsive styles, movie) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 583.0 Tm (rails, featured hero, filters, date/showtime/seat flow, checkout, account and booking overlays,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 569.0 Tm (help panel and inline page behavior.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 550.0 Tm (main/resources/static/js/account.js) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 536.0 Tm (Customer authentication and history integration. Stores the short-lived session token in) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 522.0 Tm (sessionStorage, adds the bearer token to API calls, handles sign-in/register/sign-out, shows) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 508.0 Tm (booking history and submits cancellation requests.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 489.0 Tm (main/resources/static/admin.html) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 475.0 Tm (Administrator UI for booking/payment reporting and managing movies, theatres, screens and shows.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 461.0 Tm (API access requires a server-side ADMIN role.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 442.0 Tm (main/java/com/example/demo/*Controller.java) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 428.0 Tm (Backend HTTP routes used by the browser. The browser does not connect directly to MySQL or) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 414.0 Tm (RabbitMQ.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 390.0 Tm (Customer experience flow) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 381.0 Tm (1. The home page requests the movie list for the selected city. Posters, ratings and showtimes are) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 367.0 Tm (presented as preview catalogue data unless a live catalogue token is configured.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 353.0 Tm (2. Search, language, genre and format controls filter the browser-side movie list. The movie) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 339.0 Tm (detail dialog requests showtimes for a selected date.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 325.0 Tm (3. Choosing a show fetches current seat availability from the backend. The server decides) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 311.0 Tm (availability and prices; client-side totals are only a preview.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 297.0 Tm (4. A signed-in customer requests a short seat hold, then confirms a demo booking. The server) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 283.0 Tm (returns a confirmation code and account history can show that booking.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 269.0 Tm (5. Payment choices are demo-only. No bank, UPI or card payment is performed.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 245.0 Tm (Browser integration and behavior) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 236.0 Tm (The page uses fetch against same-origin /api routes. The account module wraps fetch to attach) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 222.0 Tm (Authorization: Bearer <token> for authenticated calls. Registration, login and logout use) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 208.0 Tm (/api/auth; account history uses /api/bookings/my; booking cancellation uses) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 194.0 Tm (/api/bookings/{code}/cancel.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 175.0 Tm (The movie view builds card and rail markup from API data, escapes display values, and uses an) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 161.0 Tm (accessible keyboard-operable movie-card control. Images use a higher-resolution BookMyShow variant) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 147.0 Tm (when available, fall back to the original image, then to a local styled title card if loading) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 133.0 Tm (fails. A portrait poster is not stretched across the wide hero: a backdrop is used when supplied,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 119.0 Tm (otherwise the hero uses a cinematic gradient.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 100.0 Tm (The account token is held in sessionStorage for this browser tab/session. Reviews are demo-only) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 86.0 Tm (and saved in localStorage on the current browser. They are not shared with other users or) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 1) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 6293 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Frontend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (User interface, browser behavior, API integration, setup and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 742.0 Tm (persisted by the server.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 718.0 Tm (Administrator experience) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 709.0 Tm (Open /admin.html. The page lets an administrator sign in, review booking and payment summaries,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 695.0 Tm (filter/export records, and manage catalogue movies, theatres, cinema screens and shows. The) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 681.0 Tm (backend checks the ADMIN role on every management API; hiding a button in the UI is not an) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 667.0 Tm (authorization control.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 648.0 Tm (To bootstrap an administrator, set CINEBOOK_ADMIN_EMAIL to the registered account email on the) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 634.0 Tm (server and restart the API. Only that configured account is promoted by the bootstrapper.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 610.0 Tm (Run the frontend locally) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 601.0 Tm (Requirements: Java 21 and Maven. From the project root run:) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 582.0 Tm (mvn "-Dspring-boot.run.profiles=local" spring-boot:run) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 563.0 Tm (Open http://localhost:8080 for the customer UI and http://localhost:8080/admin.html for the admin) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 549.0 Tm (UI. The UI is served by Spring Boot; there is no separate frontend build or npm install step.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 530.0 Tm (To run the container stack instead, copy .env.example to .env, replace local example passwords,) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 516.0 Tm (and run docker compose up --build. Open http://localhost:8080.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 492.0 Tm (Folder map) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 483.0 Tm (main/resources/static/index.html - customer-facing site) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 469.0 Tm (main/resources/static/admin.html - management dashboard) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 455.0 Tm (main/resources/static/js/account.js - customer account behavior) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 441.0 Tm (main/java/com/example/demo/CinemaController.java - public movie, theatre, showtime and booking) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 427.0 Tm (HTTP API) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 413.0 Tm (main/java/com/example/demo/AuthController.java - account HTTP API) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 399.0 Tm (main/java/com/example/demo/AdminCatalogController.java - admin catalogue API) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 385.0 Tm (main/java/com/example/demo/AdminDashboardController.java - admin reports API) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 361.0 Tm (Public deployment) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 352.0 Tm (The public demo is https://cinebook-pggp.onrender.com. The source repository is) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 338.0 Tm (https://github.com/naikrohidas751-cmd/CineBook. Render reads render.yaml and builds the Java) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 324.0 Tm (Docker image; the frontend is included in the Spring Boot application and served from that same) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 310.0 Tm (origin.) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 291.0 Tm (Render free web services sleep when idle and have ephemeral local storage. The demo uses local H2) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 277.0 Tm (storage there, so accounts and bookings may be lost after sleep, restart or redeploy. A first) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 263.0 Tm (visit after idle can take about a minute. Do not enter real personal or payment information. For) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 249.0 Tm (durable production hosting, use a persistent managed database and licensed cinema/payment) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 235.0 Tm (integrations.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 211.0 Tm (Important user-facing limits) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 202.0 Tm (CineBook is a demonstration, not a ticket issuer. Showtimes and seats are preview inventory unless) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 188.0 Tm (a cinema provider is connected. Payment options create demo payment states only; the app does not) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 174.0 Tm (collect card data, move money, issue refunds or confirm with a cinema. Use fictional contact) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 160.0 Tm (information during development. Movie ratings from TMDB are identified as TMDB ratings, not) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 146.0 Tm (BookMyShow ratings.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 122.0 Tm (Accessibility and maintenance) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 113.0 Tm (Keep input labels and accessible names in sync with controls. Preserve keyboard access and visible) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 99.0 Tm (focus behavior when changing dialogs, movie cards or seat selection. Keep the frontend same-origin) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 85.0 Tm (with the API so bearer sessions and fetch requests do not need cross-origin configuration. After) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 2) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1371 >>
+stream
+0.07 0.10 0.17 rg 0 752 595 90 re f
+1 0.40 0.48 rg BT /F2 9.0 Tf 1 0 0 1 48.0 819.0 Tm (CINEBOOK  |  IMPLEMENTATION GUIDE) Tj ET
+1 1 1 rg BT /F2 19.0 Tf 1 0 0 1 48.0 792.0 Tm (CineBook Frontend Guide) Tj ET
+0.84 0.87 0.91 rg BT /F1 9.0 Tf 1 0 0 1 48.0 773.0 Tm (User interface, browser behavior, API integration, setup and deployment) Tj ET
+0.90 0.18 0.30 rg 48 752 499 2 re f
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 742.0 Tm (UI changes run the backend test suite and check inline JavaScript syntax; verify the customer) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 728.0 Tm (booking and sign-in flows in the browser.) Tj ET
+0.90 0.18 0.30 rg BT /F2 14.0 Tf 1 0 0 1 48.0 704.0 Tm (Project language note) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 695.0 Tm (There is no Python code in this project. The server-side application and the separate RabbitMQ) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 681.0 Tm (event worker use Java 21. The interactive web frontend uses standard HTML, CSS and JavaScript in) Tj ET
+0.12 0.15 0.20 rg BT /F1 9.4 Tf 1 0 0 1 48.0 667.0 Tm (the browser; this is not Python and is not a backend language choice.) Tj ET
+0.84 0.86 0.89 RG 0.6 w 48 48 m 547 48 l S
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 48.0 32.0 Tm (CINEBOOK  |  PROJECT GUIDE) Tj ET
+0.36 0.40 0.47 rg BT /F1 8.0 Tf 1 0 0 1 500.0 32.0 Tm (Page 3) Tj ET
+
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000019 00000 n 
+0000000068 00000 n 
+0000000139 00000 n 
+0000000209 00000 n 
+0000000284 00000 n 
+0000000420 00000 n 
+0000006980 00000 n 
+0000007116 00000 n 
+0000013460 00000 n 
+0000013597 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+15020
+%%EOF
