@@ -5,8 +5,8 @@ services:
     environment:
       MYSQL_DATABASE: cinebook
       MYSQL_USER: ${DB_USER:-cinebook}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-cinebook_dev_password}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_password}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
     ports:
       - "3306:3306"
     volumes:
@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-cinebook}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -44,13 +44,13 @@ services:
       DB_PORT: 3306
       DB_NAME: cinebook
       DB_USER: ${DB_USER:-cinebook}
-      DB_PASSWORD: ${DB_PASSWORD:-cinebook_dev_password}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USER: ${RABBITMQ_USER:-cinebook}
-      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
       TMDB_API_KEY: ${TMDB_API_KEY:-}
-      CINEBOOK_ADMIN_KEY: ${CINEBOOK_ADMIN_KEY:-change_me_admin_local}
+      CINEBOOK_ADMIN_EMAIL: ${CINEBOOK_ADMIN_EMAIL:-}
     ports:
       - "8080:8080"
     depends_on:
@@ -67,7 +67,7 @@ services:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USER: ${RABBITMQ_USER:-cinebook}
-      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-cinebook_dev_password}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
       RABBITMQ_VHOST: /
       BOOKING_QUEUE: cinebook.booking.created
       HEALTH_PORT: 3001

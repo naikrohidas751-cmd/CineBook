@@ -7,6 +7,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.scheduling.annotation.Scheduled;
 
 import jakarta.annotation.PostConstruct;
 import java.math.BigDecimal;
@@ -15,6 +16,9 @@ import java.sql.Timestamp;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -23,12 +27,19 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Set;
+import java.util.HashSet;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 @Service
 public class BookingService {
     private static final ZoneId INDIA = ZoneId.of("Asia/Kolkata");
+    private static final SecureRandom HOLD_RANDOM = new SecureRandom();
     private static final List<String> CITIES = List.of(
             "Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Chandigarh", "Ahmedabad", "Pune", "Chennai", "Kolkata", "Kochi",
             "Agartala", "Agra", "Aizawl", "Ajmer", "Alappuzha", "Aligarh", "Alwar", "Amaravati", "Ambala", "Amravati", "Amritsar", "Anand", "Anantapur", "Asansol", "Aurangabad (Chhatrapati Sambhajinagar)", "Ayodhya",
@@ -172,11 +183,46 @@ public class BookingService {
 
     public List<String> cities() { return CITIES; }
     public List<Movie> movies(String city) { validateCity(city); movieFeed.refreshIfStale(); return allMovies(); }
+    public List<Theatre> theatres(String city) {
+        validateCity(city);
+        List<Theatre> managed = jdbc.query("SELECT id,name,city,address FROM cinema_theatres WHERE active=TRUE AND city=? ORDER BY name",
+                (rs, row) -> new Theatre(rs.getString("id"), rs.getString("name"), rs.getString("city"), rs.getString("address")), city);
+        if (!managed.isEmpty()) return managed;
+        List<String> names = cinemas(city);
+        List<Theatre> preview = new ArrayList<>();
+        for (int i = 0; i < names.size(); i++) {
+            String full = names.get(i);
+            int delimiter = full.indexOf(" · ");
+            String name = delimiter < 0 ? full : full.substring(0, delimiter);
+            String address = delimiter < 0 ? city : full.substring(delimiter + 3);
+            preview.add(new Theatre("preview-" + citySlug(city) + "-" + i, name, city, address));
+        }
+        return List.copyOf(preview);
+    }
+    public Theatre theatre(String id) {
+        var rows = jdbc.query("SELECT id,name,city,address FROM cinema_theatres WHERE id=? AND active=TRUE",
+                (rs, row) -> new Theatre(rs.getString("id"), rs.getString("name"), rs.getString("city"), rs.getString("address")), id);
+        if (!rows.isEmpty()) return rows.getFirst();
+        for (String city : CITIES) for (Theatre theatre : theatres(city)) if (theatre.id().equals(id)) return theatre;
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Theatre not found.");
+    }
+    public List<CinemaScreen> screensForTheatre(String theatreId) {
+        theatre(theatreId);
+        return jdbc.query("SELECT id,theatre_id,name,seat_count,formats FROM cinema_screens WHERE theatre_id=? AND active=TRUE ORDER BY name",
+                (rs, row) -> new CinemaScreen(rs.getString("id"), rs.getString("theatre_id"), rs.getString("name"), rs.getInt("seat_count"), rs.getString("formats")), theatreId);
+    }
     private List<Movie> allMovies() {
-        List<Movie> liveMovies = movieFeed.movies();
-        if (!liveMovies.isEmpty()) return liveMovies;
         Map<String, Movie> catalog = new LinkedHashMap<>();
         movies.forEach(movie -> catalog.putIfAbsent(titleKey(movie.title()), movie));
+        movieFeed.movies().forEach(movie -> catalog.put(titleKey(movie.title()), movie));
+        jdbc.query("SELECT * FROM catalog_movies WHERE active=TRUE ORDER BY title", rs -> {
+            String languages = rs.getString("languages_csv");
+            Movie movie = new Movie(rs.getString("id"), rs.getString("title"), rs.getString("genre"),
+                    rs.getInt("runtime_minutes"), rs.getString("rating"), rs.getString("synopsis"),
+                    rs.getString("poster"), languages == null || languages.isBlank() ? List.of("Multi-language") : List.of(languages.split(",")),
+                    rs.getString("format"), rs.getString("release_label"), rs.getString("interest"), rs.getString("backdrop"));
+            catalog.put(titleKey(movie.title()), movie);
+        });
         return List.copyOf(catalog.values());
     }
     private static String titleKey(String title) { return title.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", ""); }
@@ -188,6 +234,22 @@ public class BookingService {
         LocalDate selectedDate = date == null ? LocalDate.now(INDIA) : date;
         if (selectedDate.isBefore(LocalDate.now(INDIA)) || selectedDate.isAfter(LocalDate.now(INDIA).plusDays(6))) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a date within the next 7 days.");
+        }
+        List<Showtime> managed = jdbc.query("SELECT sh.id,sh.show_date,sh.show_time,sh.format,sh.base_price,t.name AS theatre_name,t.city,t.address " +
+                        "FROM cinema_shows sh JOIN cinema_screens sc ON sc.id=sh.screen_id " +
+                        "JOIN cinema_theatres t ON t.id=sc.theatre_id " +
+                        "WHERE sh.movie_id=? AND t.city=? AND sh.show_date=? AND sh.active=TRUE AND sc.active=TRUE AND t.active=TRUE " +
+                        "ORDER BY sh.show_time",
+                (rs, row) -> {
+                    String address = rs.getString("address");
+                    String label = rs.getString("theatre_name") + " · " + rs.getString("city");
+                    return new Showtime(rs.getString("id"), label, address, rs.getString("format"),
+                            rs.getDate("show_date").toLocalDate(), rs.getString("show_time"),
+                            rs.getBigDecimal("base_price"), "Available");
+                }, movieId, city, selectedDate);
+        if (!managed.isEmpty()) {
+            managed.forEach(show -> showCatalog.put(show.id(), show));
+            return managed;
         }
         List<String> cinemas = cinemas(city);
         String[][] timeSlots = {{"10:15 AM", "1:30 PM", "4:45 PM", "8:00 PM"},
@@ -212,25 +274,89 @@ public class BookingService {
 
     public List<Seat> seats(String showtimeId) {
         Showtime show = findShow(showtimeId);
+        int seatLimit = seatCountForShow(showtimeId);
+        jdbc.update("DELETE FROM seat_holds WHERE expires_at<=?", Timestamp.from(Instant.now()));
+        Set<String> heldSeats = new HashSet<>(jdbc.query("SELECT seat_id FROM seat_holds WHERE showtime_id=? AND expires_at>?",
+                (rs, row) -> rs.getString(1), showtimeId, Timestamp.from(Instant.now())));
+        Set<String> bookedSeats = new HashSet<>(jdbc.query("SELECT seat_id FROM reserved_seats WHERE showtime_id=?",
+                (rs, row) -> rs.getString(1), showtimeId));
         List<Seat> result = new ArrayList<>();
-        int sequence = 0;
-        for (String row : ROWS) {
-            for (int number = 1; number <= 12; number++) {
-                String id = row + number;
-                String category = row.compareTo("C") <= 0 ? "Normal" : row.compareTo("F") <= 0 ? "Silver" : "Comfort";
-                BigDecimal price = switch (category) {
-                    case "Normal" -> BigDecimal.valueOf(200);
-                    case "Silver" -> BigDecimal.valueOf(250);
-                    default -> BigDecimal.valueOf(500);
-                };
-                boolean aisle = number == 6 || number == 7;
-                boolean sold = (sequence * 7 + number * 3 + row.charAt(0)) % 19 == 0
-                        || reservedSeats.containsKey(showtimeId + ":" + id);
-                result.add(new Seat(id, row, number, category, sold ? "sold" : "available", price));
-                sequence += aisle ? 2 : 1;
-            }
+        for (int sequence = 0; sequence < seatLimit; sequence++) {
+            int rowIndex = sequence / 12;
+            int number = sequence % 12 + 1;
+            String row = ROWS.get(rowIndex);
+            String id = row + number;
+            String category = rowIndex < 3 ? "Normal" : rowIndex < 6 ? "Silver" : "Comfort";
+            BigDecimal price = switch (category) {
+                case "Normal" -> BigDecimal.valueOf(200);
+                case "Silver" -> BigDecimal.valueOf(250);
+                default -> BigDecimal.valueOf(500);
+            };
+            boolean sold = (sequence * 7 + number * 3 + row.charAt(0)) % 19 == 0
+                    || bookedSeats.contains(id) || reservedSeats.containsKey(showtimeId + ":" + id);
+            String status = sold ? "sold" : heldSeats.contains(id) ? "held" : "available";
+            result.add(new Seat(id, row, number, category, status, price));
         }
         return result;
+    }
+
+    private int seatCountForShow(String showtimeId) {
+        try {
+            Integer configured = jdbc.queryForObject("SELECT sc.seat_count FROM cinema_shows sh JOIN cinema_screens sc ON sc.id=sh.screen_id WHERE sh.id=? AND sc.active=TRUE", Integer.class, showtimeId);
+            return configured == null ? ROWS.size() * 12 : Math.min(Math.max(configured, 1), ROWS.size() * 12);
+        } catch (org.springframework.dao.EmptyResultDataAccessException ignored) {
+            return ROWS.size() * 12;
+        }
+    }
+
+    @Transactional
+    public BookingHoldResponse createHold(BookingHoldRequest request, String userId) {
+        if (request == null || request.seats() == null || request.seats().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose your seats first.");
+        }
+        if (request.seats().size() > 10) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can hold up to 10 seats.");
+        Showtime show = findShow(request.showtimeId());
+        List<String> selected = request.seats().stream().map(id -> id == null ? "" : id.trim().toUpperCase(Locale.ROOT)).distinct().toList();
+        if (selected.size() != request.seats().size()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A seat was selected more than once.");
+        Map<String, Seat> inventory = new LinkedHashMap<>();
+        seats(show.id()).forEach(seat -> inventory.put(seat.id(), seat));
+        for (String seatId : selected) {
+            Seat seat = inventory.get(seatId);
+            if (seat == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid seat: " + seatId);
+            if (!"available".equals(seat.status())) throw new ResponseStatusException(HttpStatus.CONFLICT, "Seat " + seatId + " is no longer available.");
+        }
+        byte[] random = new byte[32];
+        HOLD_RANDOM.nextBytes(random);
+        String token = Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+        String tokenHash = sha256(token);
+        Instant expiresAt = Instant.now().plusSeconds(8 * 60L);
+        try {
+            jdbc.batchUpdate("INSERT INTO seat_holds (showtime_id,seat_id,hold_token_hash,user_id,expires_at) VALUES (?,?,?,?,?)",
+                    selected, selected.size(), (ps, seat) -> {
+                        ps.setString(1, show.id()); ps.setString(2, seat); ps.setString(3, tokenHash);
+                        ps.setString(4, userId); ps.setTimestamp(5, Timestamp.from(expiresAt));
+                    });
+            Integer bookedWhileHolding = jdbc.queryForObject("SELECT COUNT(*) FROM reserved_seats WHERE showtime_id=? AND seat_id IN (" +
+                    String.join(",", selected.stream().map(ignored -> "?").toList()) + ")", Integer.class,
+                    prepend(show.id(), selected));
+            if (bookedWhileHolding != null && bookedWhileHolding > 0) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "One of those seats was booked just now. Please choose again.");
+            }
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A seat was just selected by another customer. Please choose again.");
+        }
+        return new BookingHoldResponse(token, show.id(), selected, expiresAt);
+    }
+
+    @Transactional
+    public void releaseHold(String token, String userId) {
+        if (token == null || token.length() < 40 || token.length() > 100) return;
+        jdbc.update("DELETE FROM seat_holds WHERE hold_token_hash=? AND user_id=?", sha256(token), userId);
+    }
+
+    @Scheduled(fixedDelay = 60_000)
+    public void expireSeatHolds() {
+        jdbc.update("DELETE FROM seat_holds WHERE expires_at<=?", Timestamp.from(Instant.now()));
     }
 
     public BigDecimal offerDiscount(String code, BigDecimal ticketSubtotal) {
@@ -251,18 +377,26 @@ public class BookingService {
 
     @Transactional
     public Booking book(CreateBookingRequest request) {
+        return book(request, null);
+    }
+
+    @Transactional
+    public Booking book(CreateBookingRequest request, AccountPrincipal account) {
         if (request == null || request.seats() == null || request.seats().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose your seats first.");
         }
         if (request.seats().size() > 10) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You can book up to 10 seats per order.");
+        if (account == null || request.holdToken() == null || request.holdToken().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Reserve your seats before confirming the booking.");
+        }
         Showtime show = findShow(request.showtimeId());
         Movie movie = movie(request.movieId());
         validateCity(request.city());
         if (!show.id().startsWith(request.movieId() + "-" + citySlug(request.city()) + "-")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That show does not match the selected movie and city.");
         }
-        String name = clean(request.customerName());
-        String email = clean(request.email()).toLowerCase(Locale.ROOT);
+        String name = account == null ? clean(request.customerName()) : account.name();
+        String email = account == null ? clean(request.email()).toLowerCase(Locale.ROOT) : account.email();
         String phone = clean(request.phone());
         if (name.length() < 2 || name.length() > 80) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter your name.");
         if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid email address.");
@@ -271,12 +405,21 @@ public class BookingService {
         if (seats.size() != request.seats().size()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A seat was selected more than once.");
         Map<String, Seat> inventory = new LinkedHashMap<>();
         seats(show.id()).forEach(seat -> inventory.put(seat.id(), seat));
+        Set<String> ownedHeldSeats = new HashSet<>();
+        String holdToken = request.holdToken() == null ? "" : request.holdToken().trim();
+        ownedHeldSeats.addAll(jdbc.query("SELECT seat_id FROM seat_holds WHERE hold_token_hash=? AND user_id=? AND expires_at>?",
+                (rs, row) -> rs.getString(1), sha256(holdToken), account.id(), Timestamp.from(Instant.now())));
+        if (!ownedHeldSeats.containsAll(seats) || ownedHeldSeats.size() != seats.size()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Your seat hold expired. Please choose your seats again.");
+        }
         BigDecimal ticketTotal = BigDecimal.ZERO;
         List<String> claimed = new ArrayList<>();
         for (String seatId : seats) {
             Seat seat = inventory.get(seatId);
             if (seat == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid seat: " + seatId);
-            if ("sold".equals(seat.status())) throw new ResponseStatusException(HttpStatus.CONFLICT, "Seat " + seatId + " is no longer available.");
+            if ("sold".equals(seat.status()) || ("held".equals(seat.status()) && !ownedHeldSeats.contains(seatId))) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Seat " + seatId + " is no longer available.");
+            }
             ticketTotal = ticketTotal.add(seat.price());
         }
         BigDecimal fee = BigDecimal.valueOf(30);
@@ -319,6 +462,17 @@ public class BookingService {
                     seats, seats.size(), (ps, seat) -> {
                         ps.setString(1, show.id()); ps.setString(2, seat); ps.setString(3, booking.confirmationCode());
                     });
+            if (account != null) {
+                jdbc.update("INSERT INTO user_bookings (user_id,confirmation_code) VALUES (?,?)", account.id(), booking.confirmationCode());
+            }
+            String paymentStatus = "pay-at-counter".equals(paymentMethod) ? "COUNTER_PENDING" : "DEMO_NOT_CHARGED";
+            Timestamp now = Timestamp.from(booking.bookedAt());
+            jdbc.update("INSERT INTO payment_records (payment_id,confirmation_code,method,status,amount,provider_reference,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)",
+                    UUID.randomUUID().toString(), booking.confirmationCode(), paymentMethod, paymentStatus,
+                    booking.total(), null, now, now);
+            jdbc.update("INSERT INTO booking_statuses (confirmation_code,status,updated_at) VALUES (?,?,?)",
+                    booking.confirmationCode(), "pay-at-counter".equals(paymentMethod) ? "COUNTER_PENDING" : "DEMO_BOOKED", now);
+            if (!holdToken.isBlank()) jdbc.update("DELETE FROM seat_holds WHERE hold_token_hash=?", sha256(holdToken));
         } catch (DataIntegrityViolationException error) {
             claimed.forEach(reservedSeats::remove);
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A seat was just booked. Please choose again.");
@@ -343,6 +497,55 @@ public class BookingService {
         return jdbc.query("SELECT * FROM bookings ORDER BY booked_at DESC", (rs, rowNum) -> mapBooking(rs));
     }
 
+    public List<AccountBookingResponse> bookingsForUser(String userId) {
+        return jdbc.query("SELECT b.*,COALESCE(bs.status,'CONFIRMED') AS booking_status,COALESCE(p.status,'DEMO_NOT_CHARGED') AS payment_status " +
+                        "FROM bookings b JOIN user_bookings ub ON ub.confirmation_code=b.confirmation_code " +
+                        "LEFT JOIN booking_statuses bs ON bs.confirmation_code=b.confirmation_code " +
+                        "LEFT JOIN payment_records p ON p.confirmation_code=b.confirmation_code " +
+                        "WHERE ub.user_id=? ORDER BY b.booked_at DESC",
+                (rs, rowNum) -> new AccountBookingResponse(mapBooking(rs), rs.getString("booking_status"), rs.getString("payment_status")), userId);
+    }
+
+    @Transactional
+    public String cancelBooking(String confirmationCode, String userId) {
+        String code = confirmationCode == null ? "" : confirmationCode.trim().toUpperCase(Locale.ROOT);
+        Integer owned = jdbc.queryForObject("SELECT COUNT(*) FROM user_bookings WHERE user_id=? AND confirmation_code=?", Integer.class, userId, code);
+        if (owned == null || owned == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found in your account.");
+        Booking booking = booking(code);
+        String currentStatus = jdbc.query("SELECT status FROM booking_statuses WHERE confirmation_code=?", rs -> rs.next() ? rs.getString(1) : "CONFIRMED", code);
+        if ("CANCELLED".equals(currentStatus)) throw new ResponseStatusException(HttpStatus.CONFLICT, "This booking is already cancelled.");
+        LocalDateTime begins;
+        try { begins = LocalDateTime.of(booking.showDate(), LocalTime.parse(booking.showTime().trim(), DateTimeFormatter.ofPattern("h:mm a", Locale.US))); }
+        catch (RuntimeException e) { throw new ResponseStatusException(HttpStatus.CONFLICT, "This preview show cannot be cancelled online."); }
+        if (!Instant.now().isBefore(begins.atZone(INDIA).toInstant())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bookings can only be cancelled before the show begins. Demo payments are not refunded.");
+        }
+        List<SeatReservation> reservations = jdbc.query("SELECT showtime_id,seat_id FROM reserved_seats WHERE confirmation_code=?",
+                (rs, row) -> new SeatReservation(rs.getString("showtime_id"), rs.getString("seat_id")), code);
+        jdbc.update("DELETE FROM reserved_seats WHERE confirmation_code=?", code);
+        for (SeatReservation reservation : reservations) reservedSeats.remove(reservation.showtimeId() + ":" + reservation.seatId());
+        Timestamp now = Timestamp.from(Instant.now());
+        int changed = jdbc.update("UPDATE booking_statuses SET status='CANCELLED',updated_at=? WHERE confirmation_code=?", now, code);
+        if (changed == 0) jdbc.update("INSERT INTO booking_statuses (confirmation_code,status,updated_at) VALUES (?,?,?)", code, "CANCELLED", now);
+        jdbc.update("UPDATE payment_records SET status=?,updated_at=? WHERE confirmation_code=?",
+                "pay-at-counter".equals(booking.paymentMethod()) ? "COUNTER_CANCELLED" : "DEMO_CANCELLED", now, code);
+        return "CANCELLED";
+    }
+
+    private record SeatReservation(String showtimeId, String seatId) { }
+
+    private static String sha256(String value) {
+        try { return java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))); }
+        catch (Exception e) { throw new IllegalStateException("Secure booking hold could not be created.", e); }
+    }
+
+    private static Object[] prepend(Object first, List<String> rest) {
+        Object[] values = new Object[rest.size() + 1];
+        values[0] = first;
+        for (int i = 0; i < rest.size(); i++) values[i + 1] = rest.get(i);
+        return values;
+    }
+
     private Booking mapBooking(ResultSet rs) throws SQLException {
         String foodItems = rs.getString("food_items");
         return new Booking(rs.getString("confirmation_code"), rs.getString("movie_id"),
@@ -358,7 +561,16 @@ public class BookingService {
     private Showtime findShow(String id) {
         Showtime show = showCatalog.get(id);
         if (show == null) {
-            for (String city : CITIES) for (Movie movie : movies) {
+            var managed = jdbc.query("SELECT sh.id,sh.show_date,sh.show_time,sh.format,sh.base_price,t.name AS theatre_name,t.city,t.address " +
+                            "FROM cinema_shows sh JOIN cinema_screens sc ON sc.id=sh.screen_id JOIN cinema_theatres t ON t.id=sc.theatre_id " +
+                            "WHERE sh.id=? AND sh.active=TRUE AND sc.active=TRUE AND t.active=TRUE",
+                    (rs, row) -> new Showtime(rs.getString("id"), rs.getString("theatre_name") + " · " + rs.getString("city"),
+                            rs.getString("address"), rs.getString("format"), rs.getDate("show_date").toLocalDate(),
+                            rs.getString("show_time"), rs.getBigDecimal("base_price"), "Available"), id);
+            if (!managed.isEmpty()) { show = managed.getFirst(); showCatalog.put(id, show); }
+        }
+        if (show == null) {
+            for (String city : CITIES) for (Movie movie : allMovies()) {
                 for (int day = 0; day < 7; day++) shows(movie.id(), city, LocalDate.now(INDIA).plusDays(day));
             }
             show = showCatalog.get(id);

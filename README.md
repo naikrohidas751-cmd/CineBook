@@ -1,59 +1,82 @@
-﻿# CineBook
+# CineBook
 
-CineBook is a responsive movie discovery and booking-flow app built with Spring Boot. Its layout and flow follow familiar cinema ticketing patterns: choose a city, find a movie, select a date and cinema, pick seats, review the total, and save a booking.
+CineBook is a responsive cinema booking demo built with Java 21, Spring Boot, MySQL, HTML, CSS, JavaScript, RabbitMQ and a Node.js booking-event worker. The site supports movie discovery, showtimes, interactive seats, customer accounts, demo checkout, booking history and an administrator dashboard.
 
-## Run the backend demo
+## What works
 
-The backend now uses Java 17 / Spring Boot for the REST API, MySQL for bookings and seat reservations, RabbitMQ for booking-created events, and a Node.js worker that consumes those events. The easiest local run requires Docker Desktop with Compose:
+- Customer registration and sign-in with PBKDF2 password hashing and expiring bearer sessions.
+- Movie browsing, search, filters, daily TMDB feed refresh, movie details and ratings.
+- City-aware preview theatres and showtimes. Administrators can create managed movies, theatres, screens and shows.
+- Server-priced Normal, Silver and Comfort seats. Authenticated users can hold up to 10 seats for 8 minutes. Holds expire automatically and MySQL's unique seat key prevents duplicate confirmed bookings.
+- Demo offer codes, snacks, checkout totals and a counter-payment choice. Payment state is stored for reporting; this app does not charge money or issue cinema tickets.
+- Account booking history and cancellation before the show starts. Demo bookings are not refundable.
+- Role-protected admin pages and APIs for booking records, payment states and catalogue management.
+- RabbitMQ `booking.created` events consumed by the Node.js worker when the Docker stack is running.
+
+## Run with Docker Compose
+
+Requirements: Docker Desktop with Compose. Copy `.env.example` to `.env`, replace the example database and RabbitMQ passwords with private local values, then start the stack:
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up --build
 ```
 
-Open `http://localhost:8080`. RabbitMQ management is at `http://localhost:15672` and the Node worker health endpoint is `http://localhost:3001/health`. The example environment credentials are for local development only. Change them before sharing or deploying the stack. Do not commit `.env`.
+Open `http://localhost:8080`. The administrator page is `http://localhost:8080/admin.html`. RabbitMQ management is at `http://localhost:15672`; the worker health endpoint is `http://localhost:3001/health`.
 
-If Docker is unavailable but Java and Maven are installed, launch the local preview backend with `mvn spring-boot:run -Dspring-boot.run.profiles=local`. This profile uses the existing H2 file at `database/cinebook` so the admin page can be used locally; booking events are not sent to RabbitMQ in this profile. The local default admin key is `change_me_admin_local` unless `CINEBOOK_ADMIN_KEY` is set in the IDE/Maven process environment.
-
-Open `http://localhost:8080/admin.html` for the ticket dashboard. Set `CINEBOOK_ADMIN_KEY` in `.env`, start the stack, then enter that key in the dashboard. When launching Spring from an IDE or Maven outside Compose, set `CINEBOOK_ADMIN_KEY`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `RABBITMQ_HOST`, `RABBITMQ_PORT`, `RABBITMQ_USER`, and `RABBITMQ_PASSWORD` in that run configuration; Spring does not read `.env` automatically. The protected `GET /api/admin/bookings` endpoint returns all booking, seat, snack, payment-choice, customer, and contact details. Public booking lookup omits customer contact information. The dashboard can search bookings and export the filtered rows to CSV. If the dashboard says it cannot reach the API, start the Java backend and its MySQL database first.
-
-To stop the stack, run `docker compose down`. Its MySQL and RabbitMQ data volumes are retained. `docker compose down -v` removes those volumes and deletes the local demo data.
-
-The old H2 file database is not automatically copied into MySQL. New bookings are stored in MySQL.
-
-The default city is Bengaluru. The city picker has popular metros, a searchable India-wide list of cities and towns, and a custom-location option when a place is missing. The list follows the popular-cities and searchable-region pattern on [BookMyShow's region selector](https://in.bookmyshow.com/regions).
-
-## Booking flow and API
-
-- `GET /api/cities` - curated city and town suggestions
-- `GET /api/movies?city=Bengaluru` - movie catalogue and details
-- `GET /api/shows?movieId=avengers-doomsday&city=Bengaluru&date=2026-12-10` - sample cinema showtimes for a date in the next seven days
-- `GET /api/shows/{showtimeId}/seats` - sample seat map, tiers, prices, and availability
-- `POST /api/bookings` - create a sample booking and reserve its seats
-- `GET /api/bookings/{confirmationCode}` - retrieve a saved booking
-
-Bookings and reserved seats persist in MySQL; contact details entered during a preview booking are stored there too, so use fictional sample details. Once a booking transaction commits, Java publishes a `booking.created` event to the durable `cinebook.booking.created` RabbitMQ queue. The Node.js worker consumes and acknowledges those events, and logs a short booking summary without customer contact details. Movie listings are based on titles publicly listed on BookMyShow's Bengaluru movies page. Cinema showtimes, seat inventory, and prices in this project are sample data; they are not supplied by cinemas and do not represent actual ticket availability. Cities outside the metro sample use clearly labeled preview cinema names. The site labels these limitations in the UI.
-
-## Daily movie catalogue and ratings
-
-For current posters, backdrops, release listings, ratings, cast, and crew, configure a TMDB API Read Access Token as the server environment variable `TMDB_API_KEY`. On Windows PowerShell, set it in the terminal before starting Spring Boot:
+To enable an administrator account, set `CINEBOOK_ADMIN_EMAIL` in `.env` to the email address the account will use, register that account on CineBook, and restart the API container:
 
 ```powershell
-$env:TMDB_API_KEY = "YOUR_TMDB_READ_ACCESS_TOKEN"
-mvn spring-boot:run
+docker compose restart api
 ```
 
-Keep the token private and out of source control. With a token configured, CineBook refreshes India now-playing, upcoming, and trending lists when the catalogue is stale (at most once per 24 hours), and performs a scheduled refresh at 5:20 AM India time. Poster and backdrop images use TMDB's `w500` and `w1280` image sizes. Ratings shown for refreshed titles are TMDB ratings; they are not BookMyShow audience ratings. Without the token, the bundled catalogue remains available and the movie cards may use title artwork fallbacks.
+The application promotes that registered account to the `ADMIN` role on startup. Other new accounts get the `CUSTOMER` role. Admin endpoints check the server-side role; hiding controls in the page does not grant access.
 
+## Local preview without Docker
 
+Requirements: Java 21 and Maven. The local profile uses the H2 file database in `database/` and does not publish RabbitMQ events:
 
-The checkout preview supports sample snack add-ons (popcorn, drinks and a combo) with totals saved to each sample booking. UPI, card and counter options only simulate a payment choice; no payment details are collected and no charge is made. Audience ratings and short reviews are stored locally in the current browser.
+```powershell
+mvn "-Dspring-boot.run.profiles=local" spring-boot:run
+```
+
+Open `http://localhost:8080`. Register the account you want to use for administration, set `CINEBOOK_ADMIN_EMAIL` in the IDE or Maven run environment to that account's email, then restart Spring Boot. The local account data and bookings are stored in H2 under `database/`; that directory is excluded from Git.
+
+## Booking and payment limits
+
+Showtimes and seat inventory are preview data unless an administrator enters licensed theatre inventory. A successful preview booking reserves seats in the CineBook database, but it is not a cinema ticket. UPI, card and counter choices create demo payment states only; there is no payment gateway, card collection, charge, refund or cinema confirmation. Connect a licensed cinema inventory provider and a payment provider's test environment before advertising real ticket sales. Never store card numbers or payment credentials in CineBook.
+
+Use fictional contact details while developing. Booking contact fields are stored in the database and visible to authorized administrators. Public confirmation-code lookup returns a reduced booking summary; `/api/bookings/my` returns only bookings linked to the signed-in account.
+
+## API overview
+
+All routes are served from the Spring Boot application.
+
+| Area | Endpoints |
+| --- | --- |
+| Account | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` |
+| Movies | `GET /api/movies?city=Bengaluru`, `GET /api/movies/{movieId}`, `GET /api/catalog/status` |
+| Theatres | `GET /api/theatres?city=Bengaluru`, `GET /api/theatres/{theatreId}`, `GET /api/theatres/{theatreId}/screens` |
+| Shows and seats | `GET /api/shows?movieId=...&city=...&date=YYYY-MM-DD`, `GET /api/shows/{showtimeId}/seats` |
+| Booking | `POST /api/bookings/hold`, `POST /api/bookings/confirm`, `GET /api/bookings/my`, `POST /api/bookings/{code}/cancel`, `GET /api/bookings/{code}` |
+| Offers | `GET /api/offers/{code}?subtotal=...` |
+| Admin bookings | `GET /api/admin/bookings`, `GET /api/admin/payments` |
+| Admin catalogue | `GET/POST /api/admin/movies`, `PUT/DELETE /api/admin/movies/{id}`; corresponding `/theatres`, `/screens` and `/shows` routes |
+
+Customer and admin routes require `Authorization: Bearer <session token>`. Register and login requests return a token. Admin accounts must have role `ADMIN`; the configured `CINEBOOK_ADMIN_EMAIL` bootstrap promotes only an account with that email. Catalogue records are stored in MySQL/H2 and managed shows appear in the customer showtime list for their city and date.
+
+For a seat hold, send `{ "showtimeId": "...", "seats": ["D4", "D5"] }` to `/api/bookings/hold`. The response contains a short-lived `holdToken`. Include that token with the booking details at `/api/bookings/confirm`. Do not trust client-side seat totals: the server reads seat categories and prices from its own inventory rules.
+
+## Movie catalogue updates
+
+Set `TMDB_API_KEY` in the server environment to refresh current India movie listings and ratings from TMDB. CineBook refreshes stale listings at most once every 24 hours and also runs a scheduled refresh at 5:20 AM India time. Without a token, the bundled catalogue and administrator-managed records remain available. TMDB ratings are identified as TMDB ratings; they are not BookMyShow ratings.
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. See [TMDB authentication](https://developer.themoviedb.org/docs/authentication-application), [image sizes](https://developer.themoviedb.org/docs/image-basics), and [TMDB attribution and usage notes](https://developer.themoviedb.org/docs/faq).
 
-Preview checkout supports `CINEBOOK10` (10% off tickets, up to INR 100) and `CINEGIFT200` (INR 200 off ticket totals of INR 1,000 or more). These are demonstration codes; they do not represent a real offer or payment.
+## Stop the stack
 
-## What is needed for live ticket sales
+```powershell
+docker compose down
+```
 
-This project does not charge customers or issue cinema tickets. To take real bookings, connect a licensed cinema/aggregator inventory feed for current cinemas, showtimes, prices, and seat holds, then integrate a payment provider and its server-side payment confirmation/webhook flow. The live booking should only be confirmed after the cinema inventory hold and payment are both verified. Do not collect or store card numbers in this app.
-
+MySQL and RabbitMQ data volumes are retained. `docker compose down -v` deletes those volumes and their local development data.
