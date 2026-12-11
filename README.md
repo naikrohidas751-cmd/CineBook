@@ -1,5 +1,7 @@
 # CineBook
 
+![CineBook homepage](./cinebook-homepage.png)
+
 CineBook is a responsive cinema booking demo built with Java 21 and Spring Boot, with an HTML/CSS/JavaScript browser frontend, MySQL, and a separate Java Spring Boot RabbitMQ booking-event worker. The site supports movie discovery, showtimes, interactive seats, customer accounts, demo checkout, booking history and an administrator dashboard. The repository contains no Python source code.
 
 ## What works
