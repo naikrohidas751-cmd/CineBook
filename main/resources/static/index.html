@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f3efe7">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="Browse movies, find a cinema, choose your seats and plan a big-screen night with CineBook.">
   <title>CineBook - Movie tickets, showtimes &amp; cinemas</title>
   <style>
@@ -254,6 +254,153 @@
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
     @media(max-width:950px){.wrap{width:calc(100% - 40px)}.hero{height:330px}.hero-copy{left:40px;bottom:34px}.movie-row{gap:15px}}
     @media(max-width:640px){.wrap{width:calc(100% - 28px)}.topbar{position:relative}.top-inner{min-height:64px}.logo{font-size:21px}.logo-mark{width:27px;height:27px}.sub-inner{height:40px}.navlinks{gap:17px}.navlinks a{font-size:10px}.navextra{display:none}.demo-strip{gap:7px;font-size:9px;text-align:left}.hero{height:270px;margin:15px auto 23px}.hero:before{right:-15%;width:210px;height:210px;font-size:180px}.hero-copy{left:20px;right:20px;bottom:25px}.hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.6px}.hero p{font-size:10px}.eyebrow{font-size:8px;letter-spacing:1.2px}.hero-dots{right:17px;bottom:17px}.live-strip{margin:0 auto 29px;padding:14px 0}.live-card{flex-basis:138px;height:180px}.section{margin:30px auto 39px}.section-head h2{font-size:22px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.movie-card{padding:0}.movie-name{font-size:13px}.movie-meta,.movie-interest,.movie-status{font-size:9px}.event-rail{gap:9px}.event-card{min-height:165px;padding:12px}.event-card h3{font-size:16px}.event-card p{font-size:10px}.promo{min-height:155px;margin:34px auto 42px;padding:20px 17px}.promo h2{font-size:22px}.promo p{font-size:10px}.promo button{font-size:10px;padding:9px}.bottom-nav{backdrop-filter:blur(8px)}}
+    :root{--red:#e0273e;--red-dark:#b9182d;--ink:#f2f0ef;--muted:#a19b99;--line:#302d2d;--bg:#090909;--white:#111010;--shadow:0 24px 70px #000b;color-scheme:dark}
+    body{background:#090909;color:#f2f0ef}
+    .topbar,.subbar{background:#090909;border-color:#282525}
+    .top-inner{height:68px}
+    .logo{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:22px;letter-spacing:-1px}
+    .logo-mark{border-radius:3px;background:#e0273e}
+    .logo em{color:#e0273e}
+    .search{max-width:590px;height:38px;border:1px solid #302d2d;border-radius:3px;background:#111}
+    .search:focus-within{border-color:#e0273e;background:#111;box-shadow:0 0 0 2px #e0273e24}
+    .search input,.search input::placeholder{color:#a7a1a0}
+    .city-button,.signin{color:#e7e2e0}
+    .signin{border-radius:3px;background:#e0273e}
+    .sub-inner{height:42px}
+    .navlinks a,.navextra a,.navextra span{color:#a19b99}
+    .navlinks a:first-child,.navlinks a:hover,.navextra a:hover{color:#f03c51}
+    .demo-strip{background:#151313;border-block:1px solid #302829;color:#b8b0ad}
+    .demo-strip b{color:#f03c51}
+    .wrap{width:min(1260px,calc(100% - 52px))}
+    .hero{height:400px;margin:25px auto 30px;border:1px solid #292525;border-radius:3px;background:#101010;box-shadow:none}
+    .hero:before{display:none}
+    .hero:after{z-index:1;pointer-events:none;background:linear-gradient(90deg,#101010 0%,#101010 31%,#101010d9 41%,#10101012 100%),linear-gradient(0deg,#101010b0,transparent 58%)}
+    .hero-art{position:absolute;inset:23px 25px 22px 39%;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden}
+    .hero-poster{flex:1 1 0;min-width:0;max-width:142px;padding:0;border:0;background:transparent;color:#f4eeee;text-align:left;transition:transform .2s,opacity .2s}
+    .hero-poster:not(.featured){opacity:.72}
+    .hero-poster:hover{opacity:1;transform:translateY(-5px)}
+    .hero-poster-frame{display:block;position:relative;overflow:hidden;aspect-ratio:2/2.83;background:#1a1717;box-shadow:0 12px 30px #0009}
+    .hero-poster-frame>img,.hero-poster-frame>.poster-fallback{display:block;width:100%;height:100%;object-fit:cover}
+    .hero-poster-frame>.poster-fallback{align-items:end;padding:12px;font-size:19px}
+    .hero-poster-rating{position:absolute;left:7px;bottom:7px;background:#090909d9;padding:3px 6px;color:#fff;font-size:9px}
+    .hero-poster-title{display:block;margin-top:8px;overflow:hidden;color:#e5dfdc;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+    .hero-poster.featured .hero-poster-title{color:#fff}
+    .hero-copy{left:34px;bottom:46px;max-width:35%;z-index:3}
+    .eyebrow{color:#f04458;letter-spacing:1.5px}
+    .hero h1{font:650 clamp(32px,3.8vw,48px)/1.04 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-1.6px}
+    .hero p{color:#b4adab}
+    .primary{border-radius:3px;background:#e0273e}
+    .primary:hover,.signin:hover{background:#b9182d}
+    .hero-arrow{z-index:4;border:1px solid #ffffff27;border-radius:2px;background:#080808bb}
+    .hero-arrow:hover{background:#e0273e}
+    .hero-dots{z-index:4;right:27px;bottom:18px}
+    .hero-dot{border-radius:0;background:#ffffff65}
+    .hero-dot.active{background:#e0273e}
+    .live-strip{margin:0 auto 33px;padding:17px 0;border:0;border-block:1px solid #292525;border-radius:0;background:transparent;box-shadow:none}
+    .live-strip-title{color:#f2efed}
+    .live-strip-sub{color:#8e8887}
+    .live-dot{background:#e0273e;box-shadow:none}
+    .live-arrows button{border-color:#393333;border-radius:2px;background:#111;color:#e7e2e0}
+    .live-arrows button:hover{border-color:#e0273e;background:#e0273e;color:white}
+    .live-rail{scrollbar-color:#493d3e #151313}
+    .live-card{border-radius:2px;box-shadow:none}
+    .live-card:hover{transform:translateY(-3px);box-shadow:none}
+    .section{margin:39px auto 48px}
+    .section-head h2{color:#f2efed;font:650 23px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.5px}
+    .section-head .sub,.movie-meta,.movie-interest{color:#9e9795}
+    .seeall,.event-card a{color:#f04458}
+    .chip{border-color:#373131;border-radius:2px;background:#121010;color:#c0b9b7}
+    .chip:hover,.chip.active{border-color:#e0273e;background:#e0273e;color:#fff}
+    .filter-selects label{color:#aca5a3}
+    .filter-selects select{border-color:#3a3333;border-radius:2px;background:#141212;color:#eee}
+    .movie-row{gap:17px}
+    .movie-card{border:0;border-radius:0;background:transparent;padding:0;box-shadow:none}
+    .movie-card:hover{transform:translateY(-3px);border-color:transparent;box-shadow:none}
+    .poster{border-radius:2px;background:#171414;box-shadow:none}
+    .poster img{transition:filter .2s}
+    .movie-card:hover .poster img{transform:none;filter:brightness(1.08)}
+    .poster-fallback{background:linear-gradient(145deg,#2c2021,#111 70%,#541b25)}
+    .poster-fallback.dune{background:radial-gradient(ellipse at 70% 22%,#c47b3d66,transparent 28%),linear-gradient(160deg,#67432f,#252020 66%,#111)}
+    .movie-rating{border-radius:2px;background:#090909e8}
+    .movie-name{color:#f2eeee;font-weight:650}
+    .movie-interest strong{color:#ee4055}
+    .movie-status{color:#a7c7aa}
+    .movie-status.upcoming{color:#d8aa70}
+    .event-card{border-color:#332d2d;border-radius:2px;background:#141111;box-shadow:none}
+    .event-card:hover{transform:translateY(-2px);border-color:#7c2d38;box-shadow:none}
+    .event-card-kicker{border-radius:2px;background:#e0273e}
+    .event-card h3{color:#f2eeee}
+    .event-empty,.empty{border-color:#302b2b;border-radius:2px;background:#141111;color:#b8b0ad}
+    .promo{border-left-color:#e0273e;border-radius:2px;background:#171313}
+    .promo small{color:#f04458}
+    .promo h2{color:#fff}
+    .promo button{border-radius:2px}
+    footer{background:#050505;color:#aaa2a0}
+    .foot-main strong{color:#f4eeee}
+    .bottom-nav{background:#0a0909ed;border-color:#302a2a;box-shadow:0 -4px 20px #0009}
+    .bottom-nav a,.bottom-nav button{color:#aaa2a0}
+    .bottom-nav .active{color:#f04458;background:#e0273e1a}
+    .chat-launch,.chat-form button{background:#e0273e}
+    .chat-panel{border-color:#342d2d;background:#111}
+    .chat-head{border-color:#342d2d;background:#171313;color:#f2eeee}
+    .chat-msg.bot{background:#211c1c;color:#eee}
+    .chat-quick button{border-color:#493437;background:#171313;color:#f26a78}
+    .chat-form{border-color:#342d2d}
+    .chat-form input{border-color:#403838;background:#171313;color:#eee}
+    .overlay{background:#000d;backdrop-filter:blur(3px)}
+    .modal:not(.seat-modal){--ink:#f1ecea;--muted:#a49b99;--line:#332d2d;color:#f1ecea;background:#111010;border:1px solid #332d2d;border-radius:3px}
+    .modal:not(.seat-modal) .modal-head{border-color:#332d2d;background:#111010;color:#f1ecea}
+    .modal:not(.seat-modal) .modal-head h2,.modal:not(.seat-modal) h2,.modal:not(.seat-modal) h3{color:#f4eeee}
+    .modal:not(.seat-modal) .icon-btn{background:#211c1c;color:#eee}
+    .modal:not(.seat-modal) input,.modal:not(.seat-modal) select,.modal:not(.seat-modal) textarea{border-color:#403838;background:#171414;color:#f2eeee}
+    .modal:not(.seat-modal) :is(.review-demo,.offer-box,.order-card,.checkout-alert,.snack-card,.success-card,.review-card,.booking-card,.show-message,.show-card,.cinema-card){border-color:#332d2d;background:#171414;color:#ddd5d2}
+    .seat-modal{border-color:#332d2d;border-radius:3px;background:#0d0c0c;color:#eee}
+    .seat-modal .modal-head,.seat-bottom{border-color:#332d2d;background:#0d0c0c;color:#eee}
+    .seat-modal .modal-head h2,.seat-side h3,.seat-total strong{color:#f5eeee}
+    .seat-summary{border-color:#332d2d;background:#171313;color:#ded6d3}
+    .seat-summary span,.seat-total{color:#a99f9c}
+    .seat-body{background:radial-gradient(ellipse at 50% 0%,#241718,#121010 58%);grid-template-columns:minmax(0,1fr) 190px}
+    .screen{border-color:#e0273e;box-shadow:0 -7px 24px #e0273e77,0 -2px 38px #e0273e30}
+    .screen-label,.seat-zone-label{color:#c4adaa}
+    .seat-legend,.seat-hint{color:#d1c6c3}
+    .seat-dot.normal{border-color:#7bb6a5;background:#204139}
+    .seat-dot.silver{border-color:#aaa1ba;background:#383242}
+    .seat-dot.comfort{border-color:#e0bb78;background:#493a27}
+    .seat.normal{border-color:#7bb6a5;background:linear-gradient(180deg,#38675d,#203d38 55%,#172925);box-shadow:0 5px 0 #101b19,0 8px 11px #0008}
+    .seat.silver{border-color:#b3a8c0;background:linear-gradient(180deg,#70657c,#484151 55%,#302b36);box-shadow:0 5px 0 #19151b,0 8px 11px #0008}
+    .seat.comfort{border-color:#e0bb78;background:linear-gradient(180deg,#9a7643,#624b2d 55%,#3e2e1d);box-shadow:0 5px 0 #241a10,0 8px 11px #0008}
+    .seat.selected,.seat.silver.selected,.seat.comfort.selected{border-color:#ff9ba5;background:linear-gradient(180deg,#ff6475,#d8223b 60%,#9f172b);color:white;box-shadow:0 0 0 2px #e0273e66,0 9px 0 #661323,0 17px 22px #e0273e55}
+    .seat-side{border-color:#332d2d}
+    .tier-label{border-color:#332d2d;color:#e7dfdc}
+    .normal-label strong,.silver-label strong,.comfort-label strong{color:#e9b9bd}
+    .tier-desc,.preview-note{color:#a49b99}
+    .preview-note{border-color:#332d2d}
+    @media(max-width:950px){.hero-art{left:36%;gap:9px}.hero-poster{max-width:120px}.hero-copy{left:27px;max-width:36%}}
+    #movie-overlay{background:#000d}
+    #movie-overlay .movie-details-modal{background:#111010;border-color:#332d2d}
+    #movie-overlay .movie-modal-head{background:#111010;border-color:#332d2d}
+    #movie-overlay .modal-back{color:#ded6d3!important}
+    #movie-overlay .detail-info{color:#c8bfbd}
+    #movie-overlay .detail-info p,#movie-overlay .language-list{color:#aaa09e}
+    #movie-overlay .rating-box{border-color:#393131;background:#171313}
+    #movie-overlay .star{color:#f04458}
+    #movie-overlay .extra-note,#movie-overlay .extra-loading,#movie-overlay .source-note{color:#aaa09e}
+    #movie-overlay .offer-card{border:1px solid #493338;border-radius:3px;background:#1a1415;color:#f1e9e7}
+    #movie-overlay .offer-icon{background:#2b191c;color:#f04458}
+    #movie-overlay .offer-copy strong{color:#f3eae8}
+    #movie-overlay .offer-copy small{color:#b4a9a7}
+    #movie-overlay .offer-copy code{background:#2c1b1e;color:#ff8792}
+    #movie-overlay .date-button{border-color:#393131;border-radius:2px;background:#171414;color:#b8aeac}
+    #movie-overlay .date-button strong{color:#eee6e4}
+    #movie-overlay .date-button.active{border-color:#e0273e;background:#341619;color:#ff8792}
+    #movie-overlay .date-button.active strong{color:#ff8792}
+    #movie-overlay .show-group{border-color:#393131}
+    #movie-overlay .venue-features{color:#8ab39a}
+    #movie-overlay .show-time{border-color:#403536;border-radius:2px;background:#171414;color:#f28b97}
+    #movie-overlay .show-time:hover{border-color:#e0273e;background:#281719}
+    #movie-overlay .show-time small{color:#aaa09e}
+    #movie-overlay .show-message{border:1px solid #332d2d;border-radius:2px;background:#171414;color:#aaa09e}
+    @media(max-width:640px){.topbar{position:relative}.top-inner{height:auto;min-height:64px;gap:11px}.logo{font-size:19px}.search{max-width:none;min-width:0;height:35px;padding:0 8px}.search input{font-size:11px}.top-actions{gap:8px}.city-button{max-width:82px;overflow:hidden;font-size:10px}.signin{padding:7px 9px;font-size:10px}.wrap{width:calc(100% - 28px)}.hero{height:360px;margin:15px auto 23px}.hero-art{inset:14px 22px auto 22px;height:170px;gap:8px;align-items:flex-start}.hero-poster{max-width:84px}.hero-poster-frame{box-shadow:0 6px 14px #000a}.hero-poster-title{font-size:8px;margin-top:5px}.hero-poster-rating{left:4px;bottom:4px;padding:2px 4px;font-size:7px}.hero-copy{left:18px;right:18px;bottom:25px;max-width:none}.hero h1{max-width:330px;font-size:clamp(28px,8vw,37px);letter-spacing:-.7px}.hero p{font-size:10px;max-width:300px}.hero:after{background:linear-gradient(0deg,#101010 0%,#101010fa 47%,#1010100d 83%)}.hero-arrow{top:29%;width:30px;height:37px}.hero-arrow-prev{left:4px}.hero-arrow-next{right:4px}.hero-dots{right:15px;bottom:16px}.demo-strip{justify-content:flex-start;padding:8px 12px;font-size:9px}.live-strip{margin-bottom:26px;padding:13px 0}.live-card{flex-basis:122px;height:162px}.section{margin:30px auto 38px}.section-head h2{font-size:19px}.movie-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}.movie-name{font-size:12px}.movie-meta,.movie-interest,.movie-status{font-size:9px}.filters{gap:11px}.chip{font-size:10px}.event-card{min-height:160px}.promo{min-height:150px;padding:18px 15px}.promo h2{font-size:21px}.seat-body{grid-template-columns:1fr;padding:13px;gap:9px}.seat-row{gap:3px;grid-template-columns:15px repeat(5,minmax(15px,1fr)) 8px repeat(7,minmax(15px,1fr))}.seat{height:27px;min-width:15px;font-size:8px}.seat-side{border-left:0;border-top:1px solid #332d2d;padding:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 9px}.seat-side h3,.preview-note{grid-column:1/-1}.tier-label{font-size:9px}.tier-desc{font-size:8px}.seat-legend{font-size:9px;gap:7px}.seat-grid{gap:7px}}
   </style>
 </head>
 <body>
@@ -265,7 +412,7 @@
   <nav class="subbar"><div class="wrap sub-inner"><div class="navlinks"><a href="#movies">Movies</a><a href="#live-shows">Live shows</a><a href="#about">About CineBook</a></div><div class="navextra"><span>A local cinema guide</span></div></div></nav>
   <div class="demo-strip"><b>DEMO</b><span>Showtimes, seats and checkout use sample data. No tickets are issued and no payment is taken.</span></div>
   <main class="wrap" id="top">
-    <section class="hero" id="hero" aria-label="Featured movies and live shows"><div class="hero-copy"><div class="eyebrow" id="hero-eyebrow">FILMS, SHOWTIMES &amp; LIVE EVENTS</div><h1 id="hero-title">Find a film. Make a night of it.</h1><p id="hero-description">Browse films and live shows around Bengaluru.</p><button class="primary" id="hero-cta">Browse movies</button></div><button class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous feature"><</button><button class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next feature">></button><div class="hero-dots" id="hero-dots" aria-label="Choose a featured item"></div></section>
+    <section class="hero" id="hero" aria-label="Featured movies and live shows"><div class="hero-art" id="hero-art" aria-label="Featured movie posters"></div><div class="hero-copy"><div class="eyebrow" id="hero-eyebrow">FILMS, SHOWTIMES &amp; LIVE EVENTS</div><h1 id="hero-title">Find a film. Make a night of it.</h1><p id="hero-description">Browse films and live shows around Bengaluru.</p><button class="primary" id="hero-cta">Browse movies</button></div><button class="hero-arrow hero-arrow-prev" id="hero-prev" aria-label="Previous feature"><</button><button class="hero-arrow hero-arrow-next" id="hero-next" aria-label="Next feature">></button><div class="hero-dots" id="hero-dots" aria-label="Choose a featured item"></div></section>
     <section class="live-strip" aria-label="Now showing movies"><div class="live-strip-head"><div class="live-strip-title"><i class="live-dot"></i> NOW SHOWING <span class="live-strip-sub">Swipe to explore</span></div><div class="live-arrows"><button id="live-prev" aria-label="Scroll movies left"><</button><button id="live-next" aria-label="Scroll movies right">></button></div></div><div class="live-rail" id="live-rail" tabindex="0" aria-label="Horizontally scrollable movies"></div></section>
     <section class="section" id="movies"><div class="section-head"><div><h2>Movies in cinemas &amp; coming soon</h2><div class="sub" id="movie-subtitle">Now showing and coming soon in Bengaluru</div></div><a class="seeall" id="bms-movie-link" href="https://in.bookmyshow.com/explore/movies-bengaluru" target="_blank" rel="noopener">More movies on BookMyShow</a></div><div class="filters" id="filters"><button class="chip active" data-filter="all">All movies</button><button class="chip" data-filter="upcoming">Upcoming</button><button class="chip" data-filter="English">English</button><button class="chip" data-filter="Kannada">Kannada</button><button class="chip" data-filter="Hindi">Hindi</button><button class="chip" data-filter="Tamil">Tamil</button><button class="chip" data-filter="Telugu">Telugu</button></div><div class="filter-selects"><label>Genre <select id="genre-filter"><option value="">All genres</option></select></label><label>Format <select id="format-filter"><option value="">All formats</option></select></label></div><div class="movie-row" id="movie-row"><div class="empty">Loading movies for Bengaluru...</div></div><div class="tmdb-credit" id="tmdb-credit" hidden><span class="tmdb-wordmark">TMDB</span> This product uses the TMDB API and images but is not endorsed or certified by TMDB. <span id="tmdb-updated"></span></div></section>
     <section class="section events-section" id="live-shows"><div class="section-head"><div><h2>Live shows &amp; experiences</h2><div class="sub" id="event-subtitle">Upcoming concerts, comedy and more in your city</div></div><a class="seeall" id="event-live-link" href="https://in.bookmyshow.com/explore/events-bengaluru" target="_blank" rel="noopener">More events on BookMyShow</a></div><div class="event-rail" id="event-rail"></div></section>
@@ -304,7 +451,37 @@
   function citySlugForLink(city){return city.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
   function renderLiveEvents(){const bengaluru=state.city.toLowerCase().includes('bengaluru')||state.city.toLowerCase().includes('bangalore');const eventRail=$('#event-rail'),link=$('#event-live-link');link.href=`https://in.bookmyshow.com/explore/events-${citySlugForLink(state.city)}`;$('#event-subtitle').textContent=`Upcoming concerts, comedy and more in ${state.city}`;if(!bengaluru){eventRail.innerHTML=`<div class="event-empty">Open the live event listings for ${esc(state.city)} to see current concerts, comedy, workshops and more. <a href="${link.href}" target="_blank" rel="noopener">Browse events -></a></div>`;return}eventRail.innerHTML=liveEvents.map(event=>`<article class="event-card"><span class="event-card-kicker">${esc(event.kind)}</span><h3>${esc(event.title)}</h3><p>${esc(event.date)}<br>${esc(event.venue)}<br>${esc(event.price)}</p><a href="${esc(event.url)}" target="_blank" rel="noopener">Tickets &amp; details -></a></article>`).join('')}
   function heroItems(){const upcoming=state.movies.filter(isUpcomingMovie),movies=state.movies.filter(m=>!isUpcomingMovie(m));const items=upcoming.slice(0,2).map(movie=>({type:'movie',movie}));items.push(...movies.slice(0,2).map(movie=>({type:'movie',movie})));if(state.city.toLowerCase().includes('bengaluru')||state.city.toLowerCase().includes('bangalore'))items.push(...liveEvents.slice(0,2).map(event=>({type:'event',event})));return items}
-  let heroTimer;function setHeroSlide(index){const items=heroItems();if(!items.length)return;state.heroIndex=(index+items.length)%items.length;const item=items[state.heroIndex],hero=$('#hero'),title=$('#hero-title'),eyebrow=$('#hero-eyebrow'),description=$('#hero-description'),cta=$('#hero-cta');if(item.type==='movie'){const movie=item.movie,upcoming=isUpcomingMovie(movie),artwork=movie.backdrop;eyebrow.textContent=upcoming?'COMING SOON  |  MOVIES':'NOW SHOWING  |  MOVIES';title.textContent=movie.title;description.textContent=`${movie.genre}  |  ${movie.languages.join(', ')}  |  ${state.city}`;cta.textContent=upcoming?'Explore preview showtimes':'Explore showtimes';hero.style.backgroundImage=artwork?`linear-gradient(90deg,#111b2bea 0%,#111b2bc2 42%,#111b2b10 100%),url("${artwork}")`:'radial-gradient(ellipse at 78% 24%,#e94b6255,transparent 30%),linear-gradient(120deg,#101a2b,#283b5b 52%,#9b5d3f)';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';hero.style.backgroundRepeat='no-repeat'}else{eyebrow.textContent='LIVE SHOWS  |  BENGALURU';title.textContent=item.event.title;description.textContent=`${item.event.date}  |  ${item.event.venue}  |  ${item.event.price}`;cta.textContent='See live show details';hero.style.backgroundImage='radial-gradient(ellipse at 80% 20%,#ffbd6866,transparent 28%),linear-gradient(115deg,#182133 0%,#39273e 48%,#a75045 100%)';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';hero.style.backgroundRepeat='no-repeat'}$('#hero-dots').innerHTML=items.map((_,i)=>`<button class="hero-dot ${i===state.heroIndex?'active':''}" data-slide="${i}" aria-label="Show feature ${i+1}" aria-current="${i===state.heroIndex?'true':'false'}"></button>`).join('');$('#hero-dots').querySelectorAll('[data-slide]').forEach(dot=>dot.addEventListener('click',()=>{setHeroSlide(Number(dot.dataset.slide));startHeroTimer()}));cta.onclick=()=>{const selected=heroItems()[state.heroIndex];if(selected.type==='movie')openMovie(selected.movie.id);else window.open(selected.event.url,'_blank','noopener,noreferrer')}}
+  let heroTimer;
+  function setHeroSlide(index){
+    const items=heroItems();
+    if(!items.length)return;
+    state.heroIndex=(index+items.length)%items.length;
+    const item=items[state.heroIndex],title=$('#hero-title'),eyebrow=$('#hero-eyebrow'),description=$('#hero-description'),cta=$('#hero-cta');
+    if(item.type==='movie'){
+      const movie=item.movie,upcoming=isUpcomingMovie(movie);
+      eyebrow.textContent=upcoming?'COMING SOON  |  MOVIES':'NOW SHOWING  |  MOVIES';
+      title.textContent=movie.title;
+      description.textContent=`${movie.genre}  |  ${movie.languages.join(', ')}  |  ${state.city}`;
+      cta.textContent=upcoming?'Explore preview showtimes':'Explore showtimes';
+    }else{
+      eyebrow.textContent='LIVE SHOWS  |  BENGALURU';
+      title.textContent=item.event.title;
+      description.textContent=`${item.event.date}  |  ${item.event.venue}  |  ${item.event.price}`;
+      cta.textContent='See live show details';
+    }
+    const movies=state.movies.filter(movie=>movie.poster);
+    if(item.type==='movie'){
+      const selectedIndex=movies.findIndex(movie=>movie.id===item.movie.id);
+      if(selectedIndex>0)movies.unshift(...movies.splice(selectedIndex,1));
+      else if(selectedIndex<0)movies.unshift(item.movie);
+    }
+    for(const movie of state.movies){if(movies.length>=5)break;if(!movie.poster&&!movies.some(feature=>feature.id===movie.id))movies.push(movie)}
+    $('#hero-art').innerHTML=movies.slice(0,5).map((movie,i)=>`<button class="hero-poster ${i===0?'featured':''}" type="button" data-hero-movie="${esc(movie.id)}" aria-label="View ${esc(movie.title)} showtimes"><span class="hero-poster-frame">${poster(movie,'hero-poster-img')}<span class="hero-poster-rating">${esc(movie.rating)}</span></span><span class="hero-poster-title">${esc(movie.title)}</span></button>`).join('');
+    $('#hero-art').querySelectorAll('[data-hero-movie]').forEach(button=>button.addEventListener('click',()=>openMovie(button.dataset.heroMovie)));
+    $('#hero-dots').innerHTML=items.map((_,i)=>`<button class="hero-dot ${i===state.heroIndex?'active':''}" data-slide="${i}" aria-label="Show feature ${i+1}" aria-current="${i===state.heroIndex?'true':'false'}"></button>`).join('');
+    $('#hero-dots').querySelectorAll('[data-slide]').forEach(dot=>dot.addEventListener('click',()=>{setHeroSlide(Number(dot.dataset.slide));startHeroTimer()}));
+    cta.onclick=()=>{const selected=heroItems()[state.heroIndex];if(selected.type==='movie')openMovie(selected.movie.id);else window.open(selected.event.url,'_blank','noopener,noreferrer')};
+  }
   function startHeroTimer(){clearInterval(heroTimer)}
   function renderLiveRail(movies){$('#live-rail').innerHTML=movies.map(movie=>`<button class="live-card" data-movie="${esc(movie.id)}" aria-label="See ${esc(movie.title)} showtimes"><span class="live-tag">${isUpcomingMovie(movie)?'COMING SOON':'NOW SHOWING'}</span>${poster(movie)}<span class="live-card-title">${esc(movie.title)}</span></button>`).join('');document.querySelectorAll('.live-card').forEach(el=>el.addEventListener('click',()=>openMovie(el.dataset.movie)))}
   function renderFilterOptions(){for(const [id,values] of [["genre-filter",[...new Set(state.movies.flatMap(m=>m.genre.split(/[\/,]/).map(g=>g.trim()).filter(Boolean)))].sort()],["format-filter",[...new Set(state.movies.flatMap(m=>m.format.split(/[,]/).map(f=>f.trim()).filter(Boolean)))].sort()]]){const select=$("#"+id);if(!select||select.dataset.ready)return;for(const value of values){const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option)}select.dataset.ready="true"}}
