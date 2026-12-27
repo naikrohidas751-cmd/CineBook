@@ -44,14 +44,16 @@ public class MovieFeedService {
 
     private final ObjectMapper objectMapper;
     private final HttpClient httpClient;
+    private final CatalogUpdateBroadcaster catalogUpdateBroadcaster;
     private final AtomicBoolean refreshing = new AtomicBoolean();
     private volatile List<Movie> movies = List.of();
     private volatile Instant lastUpdated;
     private volatile Instant lastAttempt;
     private volatile String lastError;
 
-    public MovieFeedService(ObjectMapper objectMapper) {
+    public MovieFeedService(ObjectMapper objectMapper, CatalogUpdateBroadcaster catalogUpdateBroadcaster) {
         this.objectMapper = objectMapper;
+        this.catalogUpdateBroadcaster = catalogUpdateBroadcaster;
         this.httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
     }
 
@@ -94,6 +96,7 @@ public class MovieFeedService {
             movies = List.copyOf(unique.values());
             lastUpdated = Instant.now();
             lastError = null;
+            catalogUpdateBroadcaster.publish(lastUpdated, movies.size());
             log.info("Updated daily India movie feed from TMDB: {} titles", movies.size());
         } catch (Exception error) {
             lastError = error.getMessage() == null ? "Movie feed could not be refreshed." : "Movie feed could not be refreshed. Check the API token and network connection.";

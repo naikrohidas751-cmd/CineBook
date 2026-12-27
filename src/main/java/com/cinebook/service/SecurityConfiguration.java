@@ -46,6 +46,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers("/ws", "/ws/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/bookings/my").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/cities", "/api/movies/**", "/api/theatres/**",
                                 "/api/catalog/status", "/api/offers/**", "/api/shows/**", "/api/bookings/*").permitAll()
