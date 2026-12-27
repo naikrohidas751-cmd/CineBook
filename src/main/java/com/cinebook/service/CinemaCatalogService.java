@@ -280,10 +280,11 @@ public class CinemaCatalogService {
             String row = ROWS.get(rowIndex);
             String id = row + number;
             String category = rowIndex < 3 ? "Normal" : rowIndex < 6 ? "Silver" : "Comfort";
+            BigDecimal base = show.price();
             BigDecimal price = switch (category) {
-                case "Normal" -> BigDecimal.valueOf(200);
-                case "Silver" -> BigDecimal.valueOf(250);
-                default -> BigDecimal.valueOf(500);
+                case "Normal" -> base;
+                case "Silver" -> base.add(BigDecimal.valueOf(50));
+                default -> base.add(BigDecimal.valueOf(300));
             };
             boolean sold = (sequence * 7 + number * 3 + row.charAt(0)) % 19 == 0
                     || bookedSeats.contains(id);

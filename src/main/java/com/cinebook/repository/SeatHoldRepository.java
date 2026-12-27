@@ -54,6 +54,10 @@ public class SeatHoldRepository {
         jdbc.update("DELETE FROM seat_holds WHERE hold_token_hash=? AND user_id=?", tokenHash, userId);
     }
 
+    public void releaseForUser(String userId, String showtimeId) {
+        jdbc.update("DELETE FROM seat_holds WHERE user_id=? AND showtime_id=?", userId, showtimeId);
+    }
+
     public void deleteExpired(Instant now) {
         jdbc.update("DELETE FROM seat_holds WHERE expires_at<=?", Timestamp.from(now));
     }

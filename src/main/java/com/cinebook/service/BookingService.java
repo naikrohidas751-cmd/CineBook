@@ -41,7 +41,6 @@ public class BookingService {
     private static final Map<String, BigDecimal> FOOD_MENU = Map.of(
             "popcorn", BigDecimal.valueOf(180), "soda", BigDecimal.valueOf(120),
             "combo", BigDecimal.valueOf(260));
-    private final ConcurrentMap<String, Booking> bookings = new ConcurrentHashMap<>();
     private final ConcurrentMap<String, Boolean> reservedSeats = new ConcurrentHashMap<>();
     private final JdbcTemplate jdbc;
     private final ApplicationEventPublisher eventPublisher;
@@ -58,10 +57,6 @@ public class BookingService {
 
     @PostConstruct
     public void restoreBookings() {
-        jdbc.query("SELECT * FROM bookings", rs -> {
-            Booking booking = mapBooking(rs);
-            bookings.put(booking.confirmationCode(), booking);
-        });
         jdbc.query("SELECT showtime_id, seat_id FROM reserved_seats", rs -> {
             reservedSeats.put(rs.getString("showtime_id") + ":" + rs.getString("seat_id"), true);
         });
@@ -207,7 +202,7 @@ public class BookingService {
                     booking.total(), null, now, now);
             jdbc.update("INSERT INTO booking_statuses (confirmation_code,status,updated_at) VALUES (?,?,?)",
                     booking.confirmationCode(), "pay-at-counter".equals(paymentMethod) ? "COUNTER_PENDING" : "DEMO_BOOKED", now);
-            if (!holdToken.isBlank()) seatHoldService.releaseHold(holdToken, account.id());
+            seatHoldService.releaseForUser(account.id(), show.id());
         } catch (DataIntegrityViolationException error) {
             claimed.forEach(reservedSeats::remove);
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A seat was just booked. Please choose again.");
@@ -215,7 +210,6 @@ public class BookingService {
             claimed.forEach(reservedSeats::remove);
             throw error;
         }
-        bookings.put(booking.confirmationCode(), booking);
         eventPublisher.publishEvent(new BookingCreatedEvent("booking.created", booking.confirmationCode(),
                 booking.movieId(), booking.movieTitle(), booking.city(), booking.cinema(), booking.showDate(),
                 booking.showTime(), booking.seats(), booking.total(), booking.bookedAt()));
@@ -223,9 +217,11 @@ public class BookingService {
     }
 
     public Booking booking(String code) {
-        Booking booking = bookings.get(code.toUpperCase(Locale.ROOT));
-        if (booking == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found.");
-        return booking;
+        String normalizedCode = code == null ? "" : code.trim().toUpperCase(Locale.ROOT);
+        return jdbc.query("SELECT * FROM bookings WHERE confirmation_code=?",
+                        (rs, rowNum) -> mapBooking(rs), normalizedCode)
+                .stream().findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found."));
     }
 
     public List<Booking> allBookings() {

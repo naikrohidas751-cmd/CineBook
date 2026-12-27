@@ -89,6 +89,11 @@ public class SeatHoldService {
     }
 
     @Transactional
+    public void releaseForUser(String userId, String showtimeId) {
+        holds.releaseForUser(userId, showtimeId);
+    }
+
+    @Transactional
     public void expireSeatHolds() {
         holds.deleteExpired(Instant.now());
     }

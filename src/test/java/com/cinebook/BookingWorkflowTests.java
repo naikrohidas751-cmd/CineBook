@@ -2,6 +2,7 @@ package com.cinebook;
 
 import com.cinebook.service.AuthService;
 import com.cinebook.service.BookingService;
+import com.cinebook.service.SeatHoldService;
 import com.cinebook.repository.SeatHoldRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -38,6 +39,8 @@ class BookingWorkflowTests {
     @Autowired
     private SeatHoldRepository seatHoldRepository;
     @Autowired
+    private SeatHoldService seatHoldService;
+    @Autowired
     private MockMvc mockMvc;
     @Autowired
     private ObjectMapper objectMapper;
@@ -49,10 +52,14 @@ class BookingWorkflowTests {
                 "customer-" + UUID.randomUUID() + "@example.test", "test-password-123");
         var showtime = bookingService.shows("avengers-doomsday", "Bengaluru",
                 LocalDate.now().plusDays(1)).getFirst();
-        String seat = bookingService.seats(showtime.id()).stream()
+        List<Seat> availableSeats = bookingService.seats(showtime.id()).stream()
                 .filter(candidate -> "available".equals(candidate.status()))
-                .map(Seat::id).findFirst().orElseThrow();
+                .limit(2).toList();
+        String seat = availableSeats.getFirst().id();
         var hold = bookingService.createHold(new BookingHoldRequest(showtime.id(), List.of(seat)),
+                session.user().id());
+        var additionalHold = bookingService.createHold(
+                new BookingHoldRequest(showtime.id(), List.of(availableSeats.get(1).id())),
                 session.user().id());
         var request = new CreateBookingRequest("avengers-doomsday", "Bengaluru", showtime.id(),
                 List.of(seat), session.user().name(), session.user().email(), "9876543210",
@@ -62,6 +69,25 @@ class BookingWorkflowTests {
 
         assertEquals(List.of(seat), booking.seats());
         assertFalse(booking.confirmationCode().isBlank());
+        assertTrue(seatHoldService.seatsForActiveHold(additionalHold.holdToken(), session.user().id()).isEmpty());
+        Booking persistedBooking = bookingService.booking(booking.confirmationCode());
+        assertEquals(booking.confirmationCode(), persistedBooking.confirmationCode());
+        assertEquals(booking.seats(), persistedBooking.seats());
+        assertEquals(0, booking.total().compareTo(persistedBooking.total()));
+    }
+
+    @Test
+    void seatPricesAreBasedOnTheShowPriceAndCategory() {
+        var showtime = bookingService.shows("avengers-doomsday", "Bengaluru",
+                LocalDate.now().plusDays(1)).getFirst();
+        List<Seat> seats = bookingService.seats(showtime.id());
+
+        assertEquals(showtime.price(), seats.stream().filter(seat -> seat.id().equals("A1"))
+                .findFirst().orElseThrow().price());
+        assertEquals(showtime.price().add(java.math.BigDecimal.valueOf(50)),
+                seats.stream().filter(seat -> seat.id().equals("D1")).findFirst().orElseThrow().price());
+        assertEquals(showtime.price().add(java.math.BigDecimal.valueOf(300)),
+                seats.stream().filter(seat -> seat.id().equals("G1")).findFirst().orElseThrow().price());
     }
 
     @Test
