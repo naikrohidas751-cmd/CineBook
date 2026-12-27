@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.scheduling.annotation.Scheduled;
 
-import jakarta.annotation.PostConstruct;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
@@ -24,16 +23,12 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.Set;
-import java.util.HashSet;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 
 @Service
 public class BookingService {
@@ -41,7 +36,6 @@ public class BookingService {
     private static final Map<String, BigDecimal> FOOD_MENU = Map.of(
             "popcorn", BigDecimal.valueOf(180), "soda", BigDecimal.valueOf(120),
             "combo", BigDecimal.valueOf(260));
-    private final ConcurrentMap<String, Boolean> reservedSeats = new ConcurrentHashMap<>();
     private final JdbcTemplate jdbc;
     private final ApplicationEventPublisher eventPublisher;
     private final SeatHoldService seatHoldService;
@@ -53,13 +47,6 @@ public class BookingService {
         this.eventPublisher = eventPublisher;
         this.seatHoldService = seatHoldService;
         this.catalog = catalog;
-    }
-
-    @PostConstruct
-    public void restoreBookings() {
-        jdbc.query("SELECT showtime_id, seat_id FROM reserved_seats", rs -> {
-            reservedSeats.put(rs.getString("showtime_id") + ":" + rs.getString("seat_id"), true);
-        });
     }
 
     public List<String> cities() { return catalog.cities(); }
@@ -79,6 +66,7 @@ public class BookingService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose your seats first.");
         }
         Showtime show = catalog.findShow(request.showtimeId());
+        seatHoldService.releaseForUser(userId, show.id());
         return seatHoldService.createHold(request, userId, show, catalog.seats(show.id()));
     }
 
@@ -143,7 +131,6 @@ public class BookingService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Your seat hold expired. Please choose your seats again.");
         }
         BigDecimal ticketTotal = BigDecimal.ZERO;
-        List<String> claimed = new ArrayList<>();
         for (String seatId : seats) {
             Seat seat = inventory.get(seatId);
             if (seat == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid seat: " + seatId);
@@ -169,14 +156,6 @@ public class BookingService {
         }
         BigDecimal discount = request.promoCode() == null || request.promoCode().isBlank()
                 ? BigDecimal.ZERO : offerDiscount(request.promoCode(), ticketTotal);
-        for (String seatId : seats) {
-            String key = show.id() + ":" + seatId;
-            if (reservedSeats.putIfAbsent(key, true) != null) {
-                claimed.forEach(reservedSeats::remove);
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "A seat was just booked. Please choose again.");
-            }
-            claimed.add(key);
-        }
         Booking booking = new Booking(UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT),
                 movie.id(), movie.title(), request.city(), show.cinema(), show.date(), show.time(), show.format(),
                 seats, name, email, phone, ticketTotal, fee, tax, foodTotal, foodItems, paymentMethod,
@@ -204,11 +183,7 @@ public class BookingService {
                     booking.confirmationCode(), "pay-at-counter".equals(paymentMethod) ? "COUNTER_PENDING" : "DEMO_BOOKED", now);
             seatHoldService.releaseForUser(account.id(), show.id());
         } catch (DataIntegrityViolationException error) {
-            claimed.forEach(reservedSeats::remove);
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A seat was just booked. Please choose again.");
-        } catch (RuntimeException error) {
-            claimed.forEach(reservedSeats::remove);
-            throw error;
         }
         eventPublisher.publishEvent(new BookingCreatedEvent("booking.created", booking.confirmationCode(),
                 booking.movieId(), booking.movieTitle(), booking.city(), booking.cinema(), booking.showDate(),
@@ -251,10 +226,7 @@ public class BookingService {
         if (!Instant.now().isBefore(begins.atZone(INDIA).toInstant())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Bookings can only be cancelled before the show begins. Demo payments are not refunded.");
         }
-        List<SeatReservation> reservations = jdbc.query("SELECT showtime_id,seat_id FROM reserved_seats WHERE confirmation_code=?",
-                (rs, row) -> new SeatReservation(rs.getString("showtime_id"), rs.getString("seat_id")), code);
         jdbc.update("DELETE FROM reserved_seats WHERE confirmation_code=?", code);
-        for (SeatReservation reservation : reservations) reservedSeats.remove(reservation.showtimeId() + ":" + reservation.seatId());
         Timestamp now = Timestamp.from(Instant.now());
         int changed = jdbc.update("UPDATE booking_statuses SET status='CANCELLED',updated_at=? WHERE confirmation_code=?", now, code);
         if (changed == 0) jdbc.update("INSERT INTO booking_statuses (confirmation_code,status,updated_at) VALUES (?,?,?)", code, "CANCELLED", now);
@@ -262,8 +234,6 @@ public class BookingService {
                 "pay-at-counter".equals(booking.paymentMethod()) ? "COUNTER_CANCELLED" : "DEMO_CANCELLED", now, code);
         return "CANCELLED";
     }
-
-    private record SeatReservation(String showtimeId, String seatId) { }
 
     private Booking mapBooking(ResultSet rs) throws SQLException {
         String foodItems = rs.getString("food_items");

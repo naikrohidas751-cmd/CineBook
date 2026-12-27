@@ -61,15 +61,18 @@ class BookingWorkflowTests {
         var additionalHold = bookingService.createHold(
                 new BookingHoldRequest(showtime.id(), List.of(availableSeats.get(1).id())),
                 session.user().id());
+        assertTrue(seatHoldService.seatsForActiveHold(
+                hold.holdToken(), session.user().id()).isEmpty());
         var request = new CreateBookingRequest("avengers-doomsday", "Bengaluru", showtime.id(),
-                List.of(seat), session.user().name(), session.user().email(), "9876543210",
-                "", List.of(), "demo-upi", hold.holdToken());
+                List.of(availableSeats.get(1).id()), session.user().name(), session.user().email(), "9876543210",
+                "", List.of(), "demo-upi", additionalHold.holdToken());
 
         Booking booking = bookingService.book(request, session.user());
 
-        assertEquals(List.of(seat), booking.seats());
+        assertEquals(List.of(availableSeats.get(1).id()), booking.seats());
         assertFalse(booking.confirmationCode().isBlank());
-        assertTrue(seatHoldService.seatsForActiveHold(additionalHold.holdToken(), session.user().id()).isEmpty());
+        assertTrue(seatHoldService.seatsForActiveHold(
+                additionalHold.holdToken(), session.user().id()).isEmpty());
         Booking persistedBooking = bookingService.booking(booking.confirmationCode());
         assertEquals(booking.confirmationCode(), persistedBooking.confirmationCode());
         assertEquals(booking.seats(), persistedBooking.seats());
