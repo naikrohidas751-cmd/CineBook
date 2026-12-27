@@ -18,16 +18,9 @@ CineBook is a responsive cinema booking demo built with Java 21 and Spring Boot,
 
 All listings, showtimes, seats and payment states shown are demo data; the application does not issue real cinema tickets or process payments.
 
-## Resume-ready highlights
-
-- Built a Java 21 / Spring Boot REST application with JDBC persistence for MySQL and an H2 local/demo profile.
-- Implemented account authentication, role-protected admin APIs, booking workflows, expiring seat holds and database-backed duplicate-seat protection.
-- Added asynchronous booking-event handling with RabbitMQ and a separate Java Spring Boot worker; packaged the stack with Docker Compose.
-- Created a responsive HTML/CSS/JavaScript frontend for movie discovery, showtime selection, seat booking and administration.
-
 ## What works
 
-- Customer registration and sign-in with PBKDF2 password hashing and expiring bearer sessions.
+- Customer registration and sign-in with PBKDF2 password hashing, Spring Security and expiring JWT bearer tokens.
 - Movie browsing, search, filters, daily TMDB feed refresh, movie details and ratings.
 - City-aware preview theatres and showtimes. Administrators can create managed movies, theatres, screens and shows.
 - Server-priced Normal, Silver and Comfort seats. Authenticated users can hold up to 10 seats for 8 minutes. Holds expire automatically and MySQL's unique seat key prevents duplicate confirmed bookings.
@@ -38,10 +31,13 @@ All listings, showtimes, seats and payment states shown are demo data; the appli
 
 ## Run with Docker Compose
 
-Requirements: Docker Desktop with Compose. Copy `.env.example` to `.env`, replace the example database and RabbitMQ passwords with private local values, then start the stack:
+Requirements: Docker Desktop with Compose. Copy `.env.example` to `.env`, replace the example database and RabbitMQ credentials, and set `CINEBOOK_JWT_SECRET` in `.env` to a private Base64-encoded random key of at least 32 bytes before starting the stack. Generate a key in PowerShell and copy its output into `.env`:
 
 ```powershell
 Copy-Item .env.example .env
+$bytes = New-Object byte[] 32
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
 docker compose up --build
 ```
 
@@ -55,15 +51,24 @@ docker compose restart api
 
 The application promotes that registered account to the `ADMIN` role on startup. Other new accounts get the `CUSTOMER` role. Admin endpoints check the server-side role; hiding controls in the page does not grant access.
 
-## Local preview without Docker
-
-Requirements: Java 21 and Maven. The local profile uses the H2 file database in `database/` and does not publish RabbitMQ events:
+The GitHub Actions workflow runs the Maven verification suite on pushes and pull requests. Run the same check locally with:
 
 ```powershell
+mvn --batch-mode --no-transfer-progress verify
+```
+
+## Local preview without Docker
+
+Requirements: Java 21 and Maven. The local profile uses the H2 file database in `database/` and does not publish RabbitMQ events. The app requires `CINEBOOK_JWT_SECRET` in every runtime profile; generate and set a private key in PowerShell before starting it:
+
+```powershell
+$bytes = New-Object byte[] 32
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$env:CINEBOOK_JWT_SECRET = [Convert]::ToBase64String($bytes)
 mvn "-Dspring-boot.run.profiles=local" spring-boot:run
 ```
 
-Open `http://localhost:8080`. Register the account you want to use for administration, set `CINEBOOK_ADMIN_EMAIL` in the IDE or Maven run environment to that account's email, then restart Spring Boot. The local account data and bookings are stored in H2 under `database/`; that directory is excluded from Git.
+Never reuse a test key or commit a real signing key. Open `http://localhost:8080`. Register the account you want to use for administration, set `CINEBOOK_ADMIN_EMAIL` in the IDE or Maven run environment to that account's email, then restart Spring Boot. The local account data and bookings are stored in H2 under `database/`; that directory is excluded from Git.
 
 ## Deploy a free demo on Render
 
@@ -92,7 +97,10 @@ All routes are served from the Spring Boot application.
 | Admin bookings | `GET /api/admin/bookings`, `GET /api/admin/payments` |
 | Admin catalogue | `GET/POST /api/admin/movies`, `PUT/DELETE /api/admin/movies/{id}`; corresponding `/theatres`, `/screens` and `/shows` routes |
 
-Customer and admin routes require `Authorization: Bearer <session token>`. Register and login requests return a token. Admin accounts must have role `ADMIN`; the configured `CINEBOOK_ADMIN_EMAIL` bootstrap promotes only an account with that email. Catalogue records are stored in MySQL/H2 and managed shows appear in the customer showtime list for their city and date.
+Customer and admin routes require `Authorization: Bearer <JWT>`. Register and login requests return a signed JWT. Logging out revokes the token immediately. Admin accounts must have role `ADMIN`; the configured `CINEBOOK_ADMIN_EMAIL` bootstrap promotes only an account with that email. Catalogue records are stored in MySQL/H2 and managed shows appear in the customer showtime list for their city and date.
+
+Interactive API documentation is available at `/swagger-ui.html`; the OpenAPI definition is at `/v3/api-docs`. Authenticate in Swagger UI with a JWT using the **Authorize** button.
+Invalid request payloads return a JSON error with `status`, `error`, `message`, `path` and a `fieldErrors` map.
 
 For a seat hold, send `{ "showtimeId": "...", "seats": ["D4", "D5"] }` to `/api/bookings/hold`. The response contains a short-lived `holdToken`. Include that token with the booking details at `/api/bookings/confirm`. Do not trust client-side seat totals: the server reads seat categories and prices from its own inventory rules.
 
